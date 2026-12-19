@@ -1,0 +1,56 @@
+{
+  "source": {
+    "file": "boot5-docker.log",
+    "sha256": "2f0bfbb0fbfa1391d4768bd9fbd1d30d959bf7d1fe597da63a90d9bb930ef7ea",
+    "sanitization": "Credential, address, GPU UUID, and local-path redaction. No raw log is published."
+  },
+  "engine": {
+    "version": "0.1.dev1+g16916ca8d",
+    "dtype": "bfloat16",
+    "quantization": "mistral_bf16_mxfp4_mxfp8_routed_experts",
+    "gpu_memory_utilization": 1.0,
+    "kv_cache_dtype": "fp8_ds_mla",
+    "max_num_batched_tokens": 16384,
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "compilation_mode": "NONE",
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "use_breakable_cudagraph": true,
+    "cudagraph_capture_sizes": [1, 2, 3, 4, 5, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 640, 768, 896, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4352, 4608, 4864, 5120, 5376, 5632, 5888, 6144, 6400, 6656, 6912, 7168, 7424, 7680, 8192],
+    "prefill_cudagraph_capture_token_sizes": [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 640, 768, 896, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4352, 4608, 4864, 5120, 5376, 5632, 5888, 6144, 6400, 6656, 6912, 7168, 7424, 7680, 8192],
+    "decode_cudagraph_capture_request_sizes": [1, 2, 3, 4, 5, 6, 8],
+    "max_prefill_cudagraph_capture_tokens": 8192,
+    "max_decode_cudagraph_capture_requests": 8,
+    "max_decode_cudagraph_capture_tokens": 8192
+  },
+  "memory": {
+    "available_kv_gib": 37.73,
+    "gpu_kv_cache_tokens": 2722884,
+    "max_concurrency_at_1048576": 2.60,
+    "weights_non_torch_gib": 207.46,
+    "peak_activation_gib": 4.31,
+    "cudagraph_gib": 6.68,
+    "cpu_offloaded_gib": 36.09
+  },
+  "offload_allocations": [
+    {"layer": "language_model.model.layers.7.mlp.experts", "freed_gib": 5.58, "total_gib": 5.58, "source_line": 46},
+    {"layer": "language_model.model.layers.8.mlp.experts", "freed_gib": 5.58, "total_gib": 11.16, "source_line": 48},
+    {"layer": "language_model.model.layers.9.mlp.experts", "freed_gib": 5.58, "total_gib": 16.73, "source_line": 52},
+    {"layer": "language_model.model.layers.11.mlp.experts", "freed_gib": 5.58, "total_gib": 22.31, "source_line": 54},
+    {"layer": "language_model.model.layers.12.mlp.experts", "freed_gib": 5.58, "total_gib": 27.89, "source_line": 56},
+    {"layer": "language_model.model.layers.13.mlp.experts", "freed_gib": 5.58, "total_gib": 33.47, "source_line": 60},
+    {"layer": "language_model.model.layers.15.mlp.experts", "freed_gib": 2.62, "total_gib": 36.09, "source_line": 62}
+  ],
+  "rounding_note": "Displayed allocations are rounded independently. Six 5.58 GiB values plus 2.62 GiB sum to 36.10 GiB, while the engine reports a 36.09 GiB total.",
+  "source_lines": {
+    "non_default_args": 8,
+    "chunked_prefill": 16,
+    "engine_config": 25,
+    "uva_offloader": 30,
+    "offload_total": 61,
+    "available_kv": 208,
+    "breakable_cudagraph": 233,
+    "memory": 320,
+    "kv_tokens": 323
+  }
+}

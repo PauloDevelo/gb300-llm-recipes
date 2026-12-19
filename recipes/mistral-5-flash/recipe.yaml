@@ -1,0 +1,146 @@
+schema_version: 1
+id: mistral-5-flash
+title: Mistral 5 Flash Preview on one DGX Station GB300
+status: experimental
+notes: >-
+  Single-B300 serving is below the model card's 2xB300 required hardware.
+  Engine-reported defaults are recorded from the final boot evidence.
+  Reconcile every performance claim with sanitized workload metadata and
+  startup evidence before publication.
+model:
+  id: mistralai/NemoChonk-Flash-422B-A24B-Preview
+  revision: 418b84aa0a1f4c912fe220f544f515a44b259389
+  license: mistral-5-ecosystem-open-weight-license
+  files: 19
+engine:
+  type: vllm-mistral-fork
+  repository: mistral/Mistral5-NemoChonk-Preview
+  commit: 16916ca8d880553d3fa46e40715654c1b6d2f2c3
+  base_image_digest: sha256:44a9504c6dfb50b1241464241b02a93871928f373de6f5a644cf5fe9f080aa63
+  image: mistral5-vllm:16916ca
+  local_image_digest: sha256:8c8338bd4754dd029cae22aaf35ca136ad41f3dc1b08960c6029ba5a6277a4ec
+hardware:
+  platform: dgx-station-gb300
+  coherency_profiles:
+    - id: pre-r610-full-coherent
+      driver: 595.99.02
+      parameter: ""
+      status: tested
+      notes: >-
+        Baseline host with 64 KiB pages and HBM included in host MemTotal.
+        This profile is specific to the recorded driver and parameter combination.
+    - id: cdmm
+      driver: ">=610"
+      parameter: driver
+      status: unvalidated
+      notes: >-
+        Current NVIDIA-recommended coherent driver-based memory management.
+        No performance or compatibility claim is made until this profile is tested.
+launch:
+  defaults:
+    tensor_parallel_size: 1
+    max_model_len: 1048576
+    max_num_seqs: 8
+    cpu_offload_gb: 36
+    cpu_offload_params: experts
+    speculative_config:
+      method: mtp
+      num_speculative_tokens: 3
+    tokenizer_mode: mistral
+    config_format: mistral
+    load_format: mistral
+    reasoning_parser: mistral
+    tool_call_parser: mistral
+    enable_auto_tool_choice: true
+    enforce_eager: false
+  required_flags:
+    - tensor_parallel_size
+    - max_model_len
+    - max_num_seqs
+    - cpu_offload_gb
+    - cpu_offload_params
+    - speculative_config
+    - tokenizer_mode
+    - config_format
+    - load_format
+    - reasoning_parser
+    - tool_call_parser
+    - enable_auto_tool_choice
+    - enforce_eager
+  engine_defaults:
+    dtype: bfloat16
+    quantization: mistral_bf16_mxfp4_mxfp8_routed_experts
+    gpu_memory_utilization: 1.0
+    kv_cache_dtype: fp8_ds_mla
+    max_num_batched_tokens: 16384
+    enable_prefix_caching: true
+    enable_chunked_prefill: true
+    compilation_mode: NONE
+    compile_sizes: []
+    compile_ranges_endpoints: [16384]
+    cudagraph_mode: FULL_AND_PIECEWISE
+    use_breakable_cudagraph: true
+    cudagraph_num_of_warmups: 1
+    cudagraph_capture_sizes: [1, 2, 3, 4, 5, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 640, 768, 896, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4352, 4608, 4864, 5120, 5376, 5632, 5888, 6144, 6400, 6656, 6912, 7168, 7424, 7680, 8192]
+    prefill_cudagraph_capture_token_sizes: [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 640, 768, 896, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4352, 4608, 4864, 5120, 5376, 5632, 5888, 6144, 6400, 6656, 6912, 7168, 7424, 7680, 8192]
+    decode_cudagraph_capture_request_sizes: [1, 2, 3, 4, 5, 6, 8]
+    max_prefill_cudagraph_capture_tokens: 8192
+    max_decode_cudagraph_capture_requests: 8
+    max_decode_cudagraph_capture_tokens: 8192
+    max_cudagraph_capture_size: 8192
+files:
+  dockerfile: Dockerfile
+  build: scripts/build.sh
+  build_lock: build-lock.json
+  preflight: scripts/preflight.py
+  start: scripts/start.sh
+  stop: scripts/stop.sh
+  rollback: scripts/rollback.sh
+  checkpoint_manifest: evidence/checkpoint-manifest.json
+  verify_checkpoint: scripts/verify_checkpoint.py
+  download_checkpoint: scripts/download_checkpoint.py
+  smoke: scripts/smoke.py
+  needle: scripts/needle.py
+  benchmark: scripts/benchmark.py
+  monitor: scripts/boot_monitor.py
+  container_identity: scripts/container_identity.py
+  offload_patch: patches/0001-uva-offload-packed-experts.patch
+validation:
+  kv_tokens:
+    target: 2500000
+    rollback_below: 1500000
+  required_tests:
+    - smoke
+    - needle
+    - benchmark
+evidence:
+  - path: evidence/checkpoint-manifest.json
+    sha256: c9056f39b69b334d1e23d26ceeb7c3dc6b76acce6b8a8879c03fcab42b3cffb5
+    description: Nineteen pinned checkpoint files with reported size and SHA256 verification.
+  - path: evidence/boot-final-metrics.json
+    sha256: 8ab5497c3e33b6a2d00f2db5330b1d996fb7b6b0ad0c7f54dd186600ee90f5cc
+    description: Structured final-boot engine and memory metrics with source-line citations.
+  - path: evidence/boot-final-excerpt.txt
+    sha256: 3897fee077605c43136e4ba24a8e5d6468c6b485de1ce9667ae64df01d294774
+    description: Sanitized final-boot log lines cited by the structured metrics record.
+  - path: evidence/smoke-final.json
+    sha256: 15e7e4ecf830915f99d7c3743196734174133a19261f1a13419491dbba27ecde
+    description: Sanitized eight-check smoke result with private location redacted.
+  - path: evidence/needle-final.json
+    sha256: 804b9fa63875e6230d8c3a8c7891b0cde193c819fb48e70e9c31f4a3d852c580
+    description: Sanitized historical single-depth long-context needle result.
+  - path: evidence/benchmark-workload.json
+    sha256: caf3b84e5e0f29f67018c90a39aa639477aa1c32840be4625255676050d86aaf
+    description: Original benchmark prompt, sampling parameters, script hash, and trial limitations.
+  - path: evidence/bench-eager-32gib.json
+    sha256: 1ba44b28bb02fa34ebe96a641a9bd4daf2604ad2d919ae4ef19d273efd45c85c
+    description: Exploratory single-trial eager benchmark at 32 GiB offload.
+  - path: evidence/bench-mtp-24gib-below-floor.json
+    sha256: 99ad5d0824d6a027b6dab610092d051f685db626a268934e854d00f689b9535c
+    description: Exploratory MTP-3 benchmark at 24 GiB offload, below the KV floor.
+  - path: evidence/bench-final-run1.json
+    sha256: abd5225ffa33ab8966275d5a179b5b5db446a3f81c8dce16e28bd8488b54810d
+    description: First exploratory single-trial benchmark of the accepted 36 GiB configuration.
+  - path: evidence/bench-final-run2.json
+    sha256: d49bcb7bfaa917238508420d084faab126f5a4540fe5e071673dcd8b2bf19be9
+    description: Second exploratory single-trial benchmark of the accepted 36 GiB configuration.

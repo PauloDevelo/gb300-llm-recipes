@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+.superpowers/
+.coverage
+htmlcov/
+.pytest_cache/
+.DS_Store
+
+# Model weights and local runtime data must never be committed.
+*.safetensors
+*.pt
+*.pth
+cache/
+models/
+
+# Local credentials and environment files.
+.env
+*.key
+*.pem

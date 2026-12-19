@@ -1,0 +1,106 @@
+{
+  "cells": [
+    {
+      "conc": 1,
+      "wall_s": 4.86,
+      "total_completion_tokens": 400,
+      "aggregate_tok_per_s": 82.3,
+      "per_req": [
+        {
+          "idx": 0,
+          "dt": 4.86,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        }
+      ]
+    },
+    {
+      "conc": 4,
+      "wall_s": 9.08,
+      "total_completion_tokens": 1600,
+      "aggregate_tok_per_s": 176.3,
+      "per_req": [
+        {
+          "idx": 0,
+          "dt": 8.59,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 1,
+          "dt": 9.08,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 2,
+          "dt": 8.97,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 3,
+          "dt": 8.92,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        }
+      ]
+    },
+    {
+      "conc": 8,
+      "wall_s": 12.34,
+      "total_completion_tokens": 3200,
+      "aggregate_tok_per_s": 259.3,
+      "per_req": [
+        {
+          "idx": 0,
+          "dt": 11.6,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 1,
+          "dt": 11.6,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 2,
+          "dt": 11.88,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 3,
+          "dt": 11.87,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 4,
+          "dt": 12.02,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 5,
+          "dt": 12.34,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 6,
+          "dt": 12.23,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        },
+        {
+          "idx": 7,
+          "dt": 11.97,
+          "completion_tokens": 400,
+          "prompt_tokens": 46
+        }
+      ]
+    }
+  ]
+}

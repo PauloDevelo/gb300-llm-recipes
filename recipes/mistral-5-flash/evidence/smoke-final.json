@@ -1,0 +1,101 @@
+{
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "models",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "mistral-5-flash"
+        ],
+        "max_model_len": 1048576,
+        "context": null
+      }
+    },
+    {
+      "name": "chat-nonstream",
+      "ok": true,
+      "detail": {
+        "text": "PONG",
+        "dt": 0.45,
+        "usage": {
+          "prompt_tokens": 21,
+          "total_tokens": 36,
+          "completion_tokens": 15,
+          "completion_tokens_details": {
+            "reasoning_tokens": 10
+          }
+        },
+        "reasoning": true
+      }
+    },
+    {
+      "name": "chat-stream",
+      "ok": true,
+      "detail": {
+        "chunks": 11,
+        "done": true,
+        "dt": 0.59,
+        "first": "{\"id\":\"chatcmpl-a5b2685bfc6e500b\",\"object\":\"chat.completion.chunk\",\"created\":1797588767,\"model\":\"mistral-5-flash\",\"choic"
+      }
+    },
+    {
+      "name": "reasoning-high",
+      "ok": true,
+      "detail": {
+        "dt": 1.58,
+        "text": "Using the distributive property:\n\n\\[\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times 3) = 340 + 51 = 391\n\\]\n\n**Answer: 391**",
+        "reasoning_len": 347,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 211,
+          "completion_tokens": 183,
+          "completion_tokens_details": {
+            "reasoning_tokens": 122
+          }
+        }
+      }
+    },
+    {
+      "name": "reasoning-max",
+      "ok": true,
+      "detail": {
+        "dt": 1.69,
+        "text": "17 \u00d7 23 = 17 \u00d7 (20 + 3)  \n= (17 \u00d7 20) + (17 \u00d7 3)  \n= 340 + 51  \n= **391**.",
+        "reasoning_len": 410,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 197,
+          "completion_tokens": 169,
+          "completion_tokens_details": {
+            "reasoning_tokens": 125
+          }
+        }
+      }
+    },
+    {
+      "name": "tool-call",
+      "ok": true,
+      "detail": {
+        "finish": "tool_calls",
+        "name": "get_weather",
+        "args": "{\"city\": \"<redacted>\"}",
+        "dt": 0.52
+      }
+    },
+    {
+      "name": "vision",
+      "ok": true,
+      "detail": {
+        "text": "blue",
+        "dt": 1.12
+      }
+    }
+  ]
+}
