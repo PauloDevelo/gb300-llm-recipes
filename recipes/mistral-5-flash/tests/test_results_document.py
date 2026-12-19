@@ -1,6 +1,7 @@
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -148,6 +149,24 @@ class ResultsDocumentTests(unittest.TestCase):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(digest, entry["sha256"], entry["path"])
             self.assertTrue(entry["description"])
+
+    def test_recipe_evidence_hashes_match_committed_blobs(self):
+        recipe = load_recipe(RECIPE / "recipe.yaml").data
+        for entry in recipe.get("evidence", []):
+            with self.subTest(path=entry["path"]):
+                blob = subprocess.check_output(
+                    [
+                        "git",
+                        "show",
+                        f"HEAD:recipes/mistral-5-flash/{entry['path']}",
+                    ],
+                    cwd=ROOT,
+                )
+                self.assertEqual(
+                    hashlib.sha256(blob).hexdigest(),
+                    entry["sha256"],
+                    entry["path"],
+                )
 
     def test_tuning_troubleshooting_and_monitoring_cover_reviewed_guidance(self):
         tuning = self.document("TUNING.md")

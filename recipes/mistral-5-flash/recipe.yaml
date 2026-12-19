@@ -124,23 +124,23 @@ evidence:
     sha256: 3897fee077605c43136e4ba24a8e5d6468c6b485de1ce9667ae64df01d294774
     description: Sanitized final-boot log lines cited by the structured metrics record.
   - path: evidence/smoke-final.json
-    sha256: 15e7e4ecf830915f99d7c3743196734174133a19261f1a13419491dbba27ecde
+    sha256: 60000945f1c707ff4467096cb26ac8f24ba9019c149cb7482fbb7bf6102712a4
     description: Sanitized eight-check smoke result with private location redacted.
   - path: evidence/needle-final.json
-    sha256: 804b9fa63875e6230d8c3a8c7891b0cde193c819fb48e70e9c31f4a3d852c580
+    sha256: 2d1daa1a7b1c486c5671c22f007983fd53ce71603c49007ea909ab23085ce2f6
     description: Sanitized historical single-depth long-context needle result.
   - path: evidence/benchmark-workload.json
     sha256: caf3b84e5e0f29f67018c90a39aa639477aa1c32840be4625255676050d86aaf
     description: Original benchmark prompt, sampling parameters, script hash, and trial limitations.
   - path: evidence/bench-eager-32gib.json
-    sha256: 1ba44b28bb02fa34ebe96a641a9bd4daf2604ad2d919ae4ef19d273efd45c85c
+    sha256: 42144002d36bb5ba8a2733882453c139753f26323094ef7a841817f729bd8933
     description: Exploratory single-trial eager benchmark at 32 GiB offload.
   - path: evidence/bench-mtp-24gib-below-floor.json
-    sha256: 99ad5d0824d6a027b6dab610092d051f685db626a268934e854d00f689b9535c
+    sha256: 2c2aacfbea9330cffe81bb9ded276b66e9d5cd7c324a768efdafdb057efe2eed
     description: Exploratory MTP-3 benchmark at 24 GiB offload, below the KV floor.
   - path: evidence/bench-final-run1.json
-    sha256: abd5225ffa33ab8966275d5a179b5b5db446a3f81c8dce16e28bd8488b54810d
+    sha256: 1655294c38790c3a028104a6727ce6f5d992156576e2cb83ed7a629995089031
     description: First exploratory single-trial benchmark of the accepted 36 GiB configuration.
   - path: evidence/bench-final-run2.json
-    sha256: d49bcb7bfaa917238508420d084faab126f5a4540fe5e071673dcd8b2bf19be9
+    sha256: 7c54a65ed9f5ca4f538de292a85ad21a700b7a026c8706915dbcba4f1a369909
     description: Second exploratory single-trial benchmark of the accepted 36 GiB configuration.
