@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "elapsed_s": 79.3,
+  "prompt_tokens_usage": 949970,
+  "completion_tokens": 64,
+  "content": "",
+  "reasoning_len": 223,
+  "note": "First attempt used the script default max_tokens=64; reasoning consumed the budget and content was cut off. Not a retrieval failure."
+}

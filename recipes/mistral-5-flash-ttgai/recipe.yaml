@@ -1,0 +1,148 @@
+schema_version: 1
+id: mistral-5-flash-ttgai
+title: TTGAI pruned Mistral 5 Flash on one DGX Station GB300
+status: experimental
+notes: >-
+  Third-party derivative of mistralai/NemoChonk-Flash-422B-A24B-Preview:
+  16 early MoE layers have reduced expert width, dense linears are MXFP8,
+  all 512 experts per layer are kept, and the late MoE layers and MTP are
+  untouched. Native single-B300 configuration with no CPU offload; the base
+  model card still lists 2xB300 as required hardware. The published upstream
+  measurements used a 275,040 MiB B300; the trial host reported 256,703 MiB,
+  so the recorded KV cache is lower than the upstream claim and still above
+  the 2,500,000-token target. Engine-reported defaults are recorded from the
+  trial boot evidence.
+model:
+  id: TTGAI/NemoChonk-Flash-422B-A24B-MXFP4-MXFP8-1xB300
+  revision: ad015955e04c32b54ed38f74f515667fb73bdd0e
+  license: mistral-5-ecosystem-open-weight-license
+  files: 61
+engine:
+  type: vllm-mistral-fork
+  repository: mistral/Mistral5-NemoChonk-Preview
+  commit: 16916ca8d880553d3fa46e40715654c1b6d2f2c3
+  base_image_digest: sha256:44a9504c6dfb50b1241464241b02a93871928f373de6f5a644cf5fe9f080aa63
+  image: mistral5-vllm:ttgai-16916ca
+hardware:
+  platform: dgx-station-gb300
+  coherency_profiles:
+    - id: pre-r610-full-coherent
+      driver: 595.99.02
+      parameter: ""
+      status: tested
+      notes: >-
+        Baseline host with 64 KiB pages and HBM included in host MemTotal.
+        This profile is specific to the recorded driver and parameter combination.
+        The trial ran on this profile with 256,703 MiB HBM.
+    - id: cdmm
+      driver: ">=610"
+      parameter: driver
+      status: unvalidated
+      notes: >-
+        Current NVIDIA-recommended coherent driver-based memory management.
+        No performance or compatibility claim is made until this profile is tested.
+launch:
+  defaults:
+    tensor_parallel_size: 1
+    max_model_len: 1048576
+    max_num_seqs: 128
+    max_num_batched_tokens: 8192
+    cpu_offload_gb: 0
+    speculative_config:
+      method: mtp
+      num_speculative_tokens: 3
+    compilation_config:
+      max_cudagraph_capture_size: 512
+    enable_prompt_tokens_details: true
+    tokenizer_mode: mistral
+    config_format: mistral
+    load_format: mistral
+    reasoning_parser: mistral
+    tool_call_parser: mistral
+    enable_auto_tool_choice: true
+    enforce_eager: false
+  required_flags:
+    - tensor_parallel_size
+    - max_model_len
+    - max_num_seqs
+    - max_num_batched_tokens
+    - cpu_offload_gb
+    - speculative_config
+    - compilation_config
+    - enable_prompt_tokens_details
+    - tokenizer_mode
+    - config_format
+    - load_format
+    - reasoning_parser
+    - tool_call_parser
+    - enable_auto_tool_choice
+    - enforce_eager
+  engine_defaults:
+    dtype: bfloat16
+    quantization: mistral_modelopt_mxfp8_mxfp4_mxfp8_routed_experts
+    gpu_memory_utilization: 1.0
+    kv_cache_dtype: fp8_ds_mla
+    enable_prefix_caching: true
+    enable_chunked_prefill: true
+    compilation_mode: NONE
+    cudagraph_mode: FULL_AND_PIECEWISE
+    use_breakable_cudagraph: true
+    cudagraph_capture_sizes: [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512]
+    prefill_cudagraph_capture_token_sizes: [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512]
+    decode_cudagraph_capture_request_sizes: [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128]
+    max_prefill_cudagraph_capture_tokens: 512
+    max_decode_cudagraph_capture_requests: 128
+    max_decode_cudagraph_capture_tokens: null
+    max_cudagraph_capture_size: 512
+    attention_block_size_tokens: 1984
+    kv_lcm_block_size: 1984
+    encoder_cache_tokens: 8192
+files:
+  dockerfile: Dockerfile
+  build: scripts/build.sh
+  build_lock: build-lock.json
+  preflight: scripts/preflight.py
+  start: scripts/start.sh
+  stop: scripts/stop.sh
+  rollback: scripts/rollback.sh
+  checkpoint_manifest: evidence/checkpoint-manifest.json
+  verify_checkpoint: scripts/verify_checkpoint.py
+  download_checkpoint: scripts/download_checkpoint.py
+  smoke: scripts/smoke.py
+  needle: scripts/needle.py
+  benchmark: scripts/benchmark.py
+  monitor: scripts/boot_monitor.py
+  container_identity: scripts/container_identity.py
+validation:
+  kv_tokens:
+    target: 2500000
+    rollback_below: 1500000
+  required_tests:
+    - smoke
+    - needle
+    - benchmark
+evidence:
+  - path: evidence/checkpoint-manifest.json
+    sha256: 10a1a5207e7750c0c6552a4d732f924d6eef13e22a3d5ac00b7b9d1b64a3b1f5
+    description: Sixty-one pinned checkpoint files with reported size and SHA256 verification (59 upstream manifest entries plus .gitattributes and manifest-sha256.json).
+  - path: evidence/boot-metrics.json
+    sha256: aff5d0ea733b744c41e97e0c73d2b2958ad3f213268e1d0b18c82f1905ebbbd1
+    description: Structured trial-boot engine, block-size, memory, and KV cache metrics with source-line citations.
+  - path: evidence/boot-excerpt.txt
+    sha256: 2e548328403d4d1736464248b5b3b85690d988394ac5ac89225f25965816d70b
+    description: Sanitized trial-boot log lines cited by the structured metrics record.
+  - path: evidence/smoke-final.json
+    sha256: 41b2fe4cc1ec118102b2c04e5128af43b9fa283ead7bbe580c3146f3f611ef57
+    description: Sanitized ten-check smoke result including cached-token details on non-streaming and streaming responses.
+  - path: evidence/needle-final.json
+    sha256: 678e6d5a6f2eef4a251b31de7db0744bac7c513a8d1e83be5593dea1808936d2
+    description: Successful single-depth long-context needle result on a warm prefix cache.
+  - path: evidence/needle-cutoff.json
+    sha256: 5619d3baf018f9e8d33c506d79228374b1ffab3bcb241af20649d2f950e34140
+    description: First needle attempt using the default 64-token cap; stopped during reasoning, not a retrieval failure.
+  - path: evidence/benchmark-workload.json
+    sha256: 6975eca81383c274efec4c876b767b04300e16131a01083ee45d3be22bb2f642
+    description: Trial benchmark prompt, sampling parameters, script hash, cache observation, and trial-design limitations.
+  - path: evidence/bench-run1.json
+    sha256: e931f2ace386d9dbddbd648029cc085832898e1c551803ad806ad1b4d40f3299
+    description: Single-trial exploratory throughput probe at concurrency 1, 4, 8, 16, 32, and 64.

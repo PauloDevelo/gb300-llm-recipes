@@ -1,0 +1,30 @@
+{
+  "source": {
+    "file": "bench_ttgai.py",
+    "sha256": "ff96a340884224c915851ca2c5270fdd998ab74665ac7389edccf3c220082af6"
+  },
+  "prompt": "Write a detailed explanation of how TCP congestion control works, covering slow start, congestion avoidance, fast retransmit and fast recovery. Use about 350 words.",
+  "prompt_sha256": "364d427969ce2854d4d1a84bc091070eeb3abdc81ca4fc908d1c53ccfacdeed9",
+  "prompt_tokens_reported": 46,
+  "max_tokens": 400,
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "reasoning_effort": "low",
+  "stream": false,
+  "concurrency": [
+    1,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "trial_design": {
+    "warmup": 0,
+    "repetitions_per_cell": 1,
+    "median": false,
+    "clock_telemetry": false,
+    "prefix_cache_state": "no cache hits (cached_tokens_p50=0 in every cell); the 46-token prompt is below the 1984-token KV block size"
+  },
+  "notes": "Single-trial exploratory throughput probe. Use scripts/benchmark.py with repetitions, warm-up, telemetry and cache controls for new comparisons."
+}

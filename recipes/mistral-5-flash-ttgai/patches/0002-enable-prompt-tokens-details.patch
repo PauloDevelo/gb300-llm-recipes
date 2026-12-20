@@ -1,0 +1,13 @@
+diff --git a/vllm/entrypoints/common/cli_args.py b/vllm/entrypoints/common/cli_args.py
+index fb9d5be..a8bab3f 100644
+--- a/vllm/entrypoints/common/cli_args.py
++++ b/vllm/entrypoints/common/cli_args.py
+@@ -160,7 +160,7 @@ class BaseFrontendArgs:
+     max_log_len: int | None = None
+     """Max number of prompt characters or prompt ID numbers being printed in
+     log. The default of None means unlimited."""
+-    enable_prompt_tokens_details: bool = False
++    enable_prompt_tokens_details: bool = True
+     """If set to True, enable prompt_tokens_details in usage."""
+     enable_per_request_metrics: bool = False
+     """If set to True, include per-request timing metrics in API responses."""

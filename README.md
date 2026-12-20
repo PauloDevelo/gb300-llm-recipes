@@ -2,11 +2,14 @@
 
 Agent-executable inference recipes for NVIDIA DGX Station GB300 systems. The repository provides a versioned recipe contract, shared validation utilities, and recipe-local engine implementations.
 
-The first recipe is [`recipes/mistral-5-flash/`](recipes/mistral-5-flash/) for `mistralai/NemoChonk-Flash-422B-A24B-Preview`.
+The recipes are:
+
+- [`recipes/mistral-5-flash/`](recipes/mistral-5-flash/) for `mistralai/NemoChonk-Flash-422B-A24B-Preview` with 36 GiB expert CPU offload.
+- [`recipes/mistral-5-flash-ttgai/`](recipes/mistral-5-flash-ttgai/) for the third-party pruned `TTGAI/NemoChonk-Flash-422B-A24B-MXFP4-MXFP8-1xB300` derivative, running fully on one B300 with no CPU offload and prompt-token cache details enabled.
 
 ## Warning
 
-The Mistral recipe is **experimental** on one B300. The model card lists 2xB300 as required hardware. The single-B300 results are measurements from one host, not official support or guaranteed performance.
+Both Mistral recipes are **experimental** on one B300. The base model card lists 2xB300 as required hardware. The single-B300 results are measurements from one host, not official support or guaranteed performance. The TTGAI checkpoint is a publisher-modified derivative with author-reported quality claims.
 
 ## Validate a recipe
 

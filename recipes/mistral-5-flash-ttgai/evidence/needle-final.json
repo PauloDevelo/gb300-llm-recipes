@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "elapsed_s": 1.1,
+  "prompt_tokens_usage": 949970,
+  "completion_tokens": 29,
+  "content": "ZQ7XK4M2",
+  "reasoning_len": 71,
+  "note": "Second attempt with max_tokens=256 on the same deterministic prompt; prefix cache warm from the first attempt (elapsed 1.1 s is a cache-hit prefill, not a cold prefill)."
+}

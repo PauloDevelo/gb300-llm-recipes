@@ -1,0 +1,162 @@
+{
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "models",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "mistral-5-flash"
+        ],
+        "max_model_len": 1048576,
+        "context": null
+      }
+    },
+    {
+      "name": "chat-nonstream",
+      "ok": true,
+      "detail": {
+        "text": "PONG",
+        "dt": 0.41,
+        "usage": {
+          "prompt_tokens": 21,
+          "total_tokens": 41,
+          "completion_tokens": 20,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 15
+          }
+        },
+        "reasoning": true
+      }
+    },
+    {
+      "name": "chat-stream",
+      "ok": true,
+      "detail": {
+        "chunks": 13,
+        "done": true,
+        "dt": 0.51,
+        "first": "{\"id\":\"chatcmpl-bab46625f3c5f11c\",\"object\":\"chat.completion.chunk\",\"created\":1797752409,\"model\":\"mistral-5-flash\",\"choic"
+      }
+    },
+    {
+      "name": "cache-hit-nonstream",
+      "ok": true,
+      "detail": {
+        "cached_first": 0,
+        "cached_second": 1984,
+        "prompt_tokens": 3946,
+        "usage": {
+          "prompt_tokens": 3946,
+          "total_tokens": 3962,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 1984,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 12
+          }
+        }
+      }
+    },
+    {
+      "name": "cache-hit-stream",
+      "ok": true,
+      "detail": {
+        "cached": 1984,
+        "usage": {
+          "prompt_tokens": 3946,
+          "total_tokens": 3962,
+          "completion_tokens": 16,
+          "prompt_tokens_details": {
+            "cached_tokens": 1984,
+            "created_cache_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 12
+          }
+        },
+        "chunks": 8
+      }
+    },
+    {
+      "name": "reasoning-high",
+      "ok": true,
+      "detail": {
+        "dt": 1.1,
+        "text": "Break 23 into 20 + 3:\n\n\\[\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times 3) = 340 + 51 = 391\n\\]\n\n**Answer: 391**",
+        "reasoning_len": 331,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 197,
+          "completion_tokens": 169,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 104
+          }
+        }
+      }
+    },
+    {
+      "name": "reasoning-max",
+      "ok": true,
+      "detail": {
+        "dt": 1.01,
+        "text": "Break 23 into 20 + 3:\n\n17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391\n\n**Answer: 391**",
+        "reasoning_len": 279,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 175,
+          "completion_tokens": 147,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 102
+          }
+        }
+      }
+    },
+    {
+      "name": "tool-call",
+      "ok": true,
+      "detail": {
+        "finish": "tool_calls",
+        "name": "get_weather",
+        "args": "{\"city\": \"<redacted>\"}",
+        "dt": 0.59
+      }
+    },
+    {
+      "name": "vision",
+      "ok": true,
+      "detail": {
+        "attempts": [
+          {
+            "text": "blue",
+            "dt": 0.54
+          }
+        ]
+      }
+    }
+  ]
+}
