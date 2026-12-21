@@ -25,6 +25,7 @@ class Measurement:
     usage: dict[str, Any] = field(default_factory=dict)
     metrics: dict[str, Any] = field(default_factory=dict)
     chunk_timestamps: tuple[float, ...] = ()
+    content_missing: bool = False
 
 
 def cached_tokens_from_usage(usage: Any) -> int | None:
@@ -87,6 +88,9 @@ def _intervals(measurement: Any) -> list[float]:
 
 def _validate_timing(measurements: list[Any]) -> None:
     for measurement in measurements:
+        content_missing = _value(measurement, "content_missing")
+        if not isinstance(content_missing, bool):
+            raise ValueError("content_missing must be a boolean")
         ttft = _value(measurement, "ttft_s")
         total = _value(measurement, "total_s")
         if not math.isfinite(ttft) or not math.isfinite(total):
@@ -190,6 +194,9 @@ def _summarize_measurements(measurements: list[Any]) -> dict[str, Any]:
         "accepted_output_tokens_per_step": accepted_output_per_step,
         "cached_tokens_total": cached_total,
         "cached_tokens_p50": cached_p50,
+        "missing_content_requests": sum(
+            1 for measurement in measurements if _value(measurement, "content_missing")
+        ),
         "median_ttft_s": round(
             statistics.median(_value(measurement, "ttft_s") for measurement in measurements),
             6,

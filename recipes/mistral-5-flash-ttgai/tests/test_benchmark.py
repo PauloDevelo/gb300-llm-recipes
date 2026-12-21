@@ -42,6 +42,25 @@ class BenchmarkHandler(QuietHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
+        if getattr(self.server, "reasoning_only", False):
+            reasoning = {"choices": [{"delta": {"reasoning": "thinking"}}]}
+            self.wfile.write(f"data: {json.dumps(reasoning)}\n\n".encode())
+            self.wfile.flush()
+            time.sleep(0.02)
+            usage_only = {
+                "choices": [],
+                "usage": {
+                    "prompt_tokens": 100,
+                    "completion_tokens": 7,
+                    "total_tokens": 107,
+                    "prompt_tokens_details": {"cached_tokens": 0},
+                },
+            }
+            self.wfile.write(f"data: {json.dumps(usage_only)}\n\n".encode())
+            self.wfile.flush()
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
         if getattr(self.server, "empty_first", False):
             self.wfile.write(b'data: {"choices":[{"delta":{}}]}\n\n')
             self.wfile.flush()
@@ -414,6 +433,20 @@ class BenchmarkCliTests(unittest.TestCase):
                 self.assertEqual(len(report["cells"]), 1)
                 self.assertEqual(report["config"]["max_tokens"], 20)
 
+
+    def test_reasoning_only_response_is_recorded_as_missing_content(self):
+        benchmark = self.benchmark_module()
+        with running_server(BenchmarkHandler) as (base, server):
+            server.payloads = []
+            server.reasoning_only = True
+            report = self.run_one(benchmark, base)
+            first = self.measurements(report)[0]
+            self.assertTrue(first["content_missing"])
+            self.assertEqual(first["completion_tokens"], 7)
+            self.assertGreater(first["ttft_s"], 0)
+            self.assertEqual(
+                report["cells"][0]["summary"]["missing_content_requests"], 1
+            )
 
     def test_stream_requests_include_usage_option(self):
         benchmark = self.benchmark_module()

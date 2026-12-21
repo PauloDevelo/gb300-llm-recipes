@@ -66,6 +66,14 @@ def _has_content(data: dict) -> bool:
     return False
 
 
+def _has_reasoning(data: dict) -> bool:
+    for choice in data.get("choices", []):
+        delta = choice.get("delta", {})
+        if delta.get("reasoning") or delta.get("reasoning_content"):
+            return True
+    return False
+
+
 def _merge_record(current: dict, incoming: dict, label: str) -> dict:
     if current and current != incoming:
         raise ValueError(f"conflicting {label} records across chunks")
@@ -216,6 +224,7 @@ def _run_benchmark(
             usage = {}
             metrics = {}
             content_timestamps = []
+            reasoning_timestamps = []
             for chunk in response.chunks:
                 try:
                     data = strict_json_loads(chunk.data)
@@ -223,21 +232,31 @@ def _run_benchmark(
                     raise ValueError("stream returned invalid JSON") from exc
                 if _has_content(data):
                     content_timestamps.append(chunk.elapsed_s)
+                if _has_reasoning(data):
+                    reasoning_timestamps.append(chunk.elapsed_s)
                 if data.get("usage"):
                     usage = _merge_record(usage, data["usage"], "usage")
                 if data.get("metrics"):
                     metrics = _merge_record(metrics, data["metrics"], "metrics")
             if not usage:
                 raise ValueError("stream response is missing usage")
-            if not content_timestamps:
-                raise ValueError("stream returned no content-bearing chunks")
             prompt_tokens = _integer(usage.get("prompt_tokens"), "prompt_tokens")
             completion_tokens = _integer(usage.get("completion_tokens"), "completion_tokens")
+            content_missing = not content_timestamps
+            if content_missing:
+                if reasoning_timestamps:
+                    timestamps = reasoning_timestamps
+                elif completion_tokens > 0:
+                    timestamps = [response.elapsed_s]
+                else:
+                    raise ValueError("stream returned no generated tokens")
+            else:
+                timestamps = content_timestamps
             speculative = _speculative_fields(usage, metrics)
             return Measurement(
                 trial=trial,
                 index=index,
-                ttft_s=content_timestamps[0],
+                ttft_s=timestamps[0],
                 total_s=response.elapsed_s,
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
@@ -249,7 +268,8 @@ def _run_benchmark(
                 nonce=nonce,
                 usage=usage,
                 metrics=metrics,
-                chunk_timestamps=tuple(content_timestamps),
+                chunk_timestamps=tuple(timestamps),
+                content_missing=content_missing,
             )
 
         cell = run_cell(
