@@ -415,6 +415,18 @@ class BenchmarkCliTests(unittest.TestCase):
                 self.assertEqual(report["config"]["max_tokens"], 20)
 
 
+    def test_stream_requests_include_usage_option(self):
+        benchmark = self.benchmark_module()
+        with running_server(BenchmarkHandler) as (base, server):
+            server.payloads = []
+            self.run_one(benchmark, base)
+            self.assertEqual(len(server.payloads), 1)
+            self.assertTrue(server.payloads[0]["stream"])
+            self.assertEqual(
+                server.payloads[0].get("stream_options"),
+                {"include_usage": True},
+            )
+
     def test_benchmark_accepts_prompt_builder(self):
         benchmark = self.benchmark_module()
         with running_server(BenchmarkHandler) as (base, server):

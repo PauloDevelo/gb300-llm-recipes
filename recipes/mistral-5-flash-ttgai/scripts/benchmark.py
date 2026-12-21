@@ -199,6 +199,7 @@ def _run_benchmark(
                 "top_p": top_p,
                 "reasoning_effort": reasoning_effort,
                 "stream": True,
+                "stream_options": {"include_usage": True},
             }
             response = request_json(
                 base,
