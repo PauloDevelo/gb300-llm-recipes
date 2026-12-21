@@ -37,7 +37,9 @@ Overnight unattended execution of the roadmap in `docs/TUNING.md`, started
   - `benchmark.py`: request `stream_options.include_usage` in SSE requests.
   - `benchmark.py`/shared summary: record reasoning-only responses with
     `content_missing=true` and `missing_content_requests` instead of aborting.
-- `Task 4` through `Task 9`: pending.
+- `Task 4`: profiling and patch audit complete; torch-profiler summary in
+  `evidence/optimization/profiling/`, raw traces host-side.
+- `Task 5` through `Task 9`: pending.
 
 ## Host profile (sanitized)
 
@@ -154,7 +156,50 @@ hypothesis for the MTP sweep, not a causal proof.
 
 ## Diagnostic profiling (Task 4)
 
-Pending.
+- Patch audit: `0001-pruned-mxfp4-experts.patch` touches only `moe.py`
+  (reads and validates `mxfp4_pruned_experts` per block, picks the pruned
+  `intermediate_size`) and `sparse_mqa.py` (`register_backend` explicit class
+  path). `0002-enable-prompt-tokens-details.patch` only flips the CLI default
+  to `True`. Hashes match `build-lock.json`; no other engine changes.
+- Host/engine metadata: driver 595.99.02, pre-R610 full coherent, 64 KiB
+  pages, ATS GB300; MTP attention backend is `MISTRAL_SPARSE_MQA`; boot log
+  records it "cannot update draft decode metadata in place; falling back to
+  rebuilding attention metadata eagerly". Power-sloshing state was not
+  available via a validated host method; telemetry only reports the shared
+  1600 W budget warning.
+- Profiling method ruling: host Nsight Systems 2025.6.3 has no attach
+  option for the containerized process and the serving image lacks `nsys`;
+  rather than change host/image tooling or privileges, used vLLM's built-in
+  torch profiler via `--profiler-config` and `/start_profile`/`/stop_profile`.
+  Cost if wrong: traces have torch-profiler kernel timings and names rather
+  than Nsight Systems system trace scopes. Raw traces (16 MB, 9 MB, 18 MB)
+  stay on the GB300; only the summary is published
+  (`evidence/optimization/profiling/`).
+- Warm-cache profiling lane boot: 325 s; engine init 147.53 s; KV unchanged
+  at 3,729,745 tokens. Captures: C1 1k tokens (3 requests), C1 32k
+  (2 requests), C8 1k (2 rounds x 8 requests).
+
+| Kernel category share | C1 1k | C1 32k | C8 1k |
+|---|---:|---:|---:|
+| Dense GEMM | 38.1% | 40.4% | 28.1% |
+| MoE | 32.9% | 28.9% | 49.5% |
+| Norm/activation/elementwise | 15.9% | 16.6% | 12.7% |
+| GDP/delta/conv | 8.5% | 5.4% | 6.4% |
+| Attention | 1.9% | 7.6% | 1.7% |
+| Other | 2.5% | 1.2% | 1.5% |
+| Sampling | 0.2% | 0.0% | 0.1% |
+
+- Top GPU kernels: FlashInfer CuTe-DSL Blackwell MoE grouped-GEMM (up to
+  ~49% at C8), FlashInfer dense block-scaled SM100 GEMM, `nvjet_sm103`,
+  `fused_recurrent_gated_delta_rule_fwd_kernel`, `_fused_wide_read_rms_norm`.
+  At 32k prefill, `sparse_mqa` attention and DeepGEMM MQA logits appear
+  (7.6% attention total) and `cudnn_kernel_cutlass_frost_gdn_*` prefill
+  kernels appear.
+- Hypotheses (not proven): MoE plus dense GEMM comprise 61-78% of summed
+  kernel time, so MTP depth, capture size, and any MoE tactic choice need
+  end-to-end wall-clock measurement; attention is small at 1k decode but
+  matters for long prefill. Kernel names do not separate MTP draft from
+  verification steps; annotations are only `execute_context_*`/`generation_*`.
 
 ## MTP and graph sweep (Task 5)
 

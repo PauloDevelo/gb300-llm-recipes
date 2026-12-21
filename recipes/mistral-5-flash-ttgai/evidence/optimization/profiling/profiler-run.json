@@ -1,0 +1,118 @@
+{
+  "method": "vLLM torch profiler over /start_profile and /stop_profile; host Nsight Systems 2025.6.3 has no attach option and the image lacks nsys.",
+  "profiler_config": {
+    "profiler": "torch",
+    "torch_profiler_dir": "/root/.cache/vllm/profile-traces",
+    "torch_profiler_with_stack": false
+  },
+  "warm_cache_boot_seconds": 325,
+  "engine_init_seconds": 147.53,
+  "warmups": [
+    {
+      "concurrency": 1,
+      "target_tokens": 1024,
+      "wall_s": 3.103,
+      "requests_s": [
+        3.103
+      ]
+    },
+    {
+      "concurrency": 8,
+      "target_tokens": 1024,
+      "wall_s": 2.758,
+      "requests_s": [
+        2.559,
+        2.617,
+        2.618,
+        2.688,
+        2.711,
+        2.688,
+        2.689,
+        2.754
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "label": "c1_1k",
+      "target_tokens": 1024,
+      "concurrency": 1,
+      "max_tokens": 64,
+      "rounds": 3,
+      "wall_s": 2.913,
+      "request_times_s": [
+        0.982,
+        0.962,
+        0.967
+      ]
+    },
+    {
+      "label": "c1_32k",
+      "target_tokens": 32768,
+      "concurrency": 1,
+      "max_tokens": 32,
+      "rounds": 2,
+      "wall_s": 3.596,
+      "request_times_s": [
+        1.772,
+        1.821
+      ]
+    },
+    {
+      "label": "c8_1k",
+      "target_tokens": 1024,
+      "concurrency": 8,
+      "max_tokens": 64,
+      "rounds": 2,
+      "wall_s": 7.339,
+      "request_times_s": [
+        3.566,
+        3.454,
+        3.612,
+        3.515,
+        3.541,
+        3.638,
+        3.612,
+        3.483,
+        3.412,
+        3.696,
+        3.697,
+        3.53,
+        3.531,
+        3.555,
+        3.47,
+        3.579
+      ]
+    }
+  ],
+  "calibration": {
+    "1024": 1043,
+    "32768": 32903
+  },
+  "trace_artifacts": [
+    {
+      "label": "c1_1k",
+      "file": "c1_1k_dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1797850384416554863.pt.trace.json.gz",
+      "size_bytes": 16182569,
+      "kernel_gpu_total_ms": 1615.51
+    },
+    {
+      "label": "c1_32k",
+      "file": "c1_32k_dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1797850407779819329.pt.trace.json.gz",
+      "size_bytes": 9315431,
+      "kernel_gpu_total_ms": 2689.898
+    },
+    {
+      "label": "c8_1k",
+      "file": "c8_1k_dp0_pp0_tp0_pcp0_dcp0_ep0_rank0.1797850432908289830.pt.trace.json.gz",
+      "size_bytes": 18562060,
+      "kernel_gpu_total_ms": 2559.732
+    }
+  ],
+  "raw_traces_host_only": true,
+  "limitations": [
+    "Raw traces stay on host; only this summary is published.",
+    "Kernel names do not separate MTP draft from verification; execute_context/generation annotations are aggregate only.",
+    "Host power-sloshing state was not available from a validated host-specific method."
+  ]
+}
