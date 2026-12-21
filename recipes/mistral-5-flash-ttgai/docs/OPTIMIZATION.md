@@ -39,7 +39,10 @@ Overnight unattended execution of the roadmap in `docs/TUNING.md`, started
     `content_missing=true` and `missing_content_requests` instead of aborting.
 - `Task 4`: profiling and patch audit complete; torch-profiler summary in
   `evidence/optimization/profiling/`, raw traces host-side.
-- `Task 5` through `Task 9`: pending.
+- `Task 5`: MTP depths 0-4 and graph/seqs sweep complete; MTP-2
+  (128 seqs, capture 512) selected. Evidence in
+  `evidence/optimization/sweeps/{mtp,graph}/`.
+- `Task 6` through `Task 9`: running/pending.
 
 ## Host profile (sanitized)
 
@@ -203,7 +206,38 @@ hypothesis for the MTP sweep, not a causal proof.
 
 ## MTP and graph sweep (Task 5)
 
-Pending.
+All configs: warm `cache-baseline`, smoke, `screen` profile (reasoning-prose
+cold 1024/32768 at C1/C4/C8 plus warm 32768 C1, max_tokens 128, 2 reps + 1
+warm-up), 1 Hz telemetry. `screen` used `max_tokens=128`, which often
+exhausted during reasoning (`missing_content_requests` = 2 at C1 and 16 at
+C8); screen therefore ranks decode throughput, while core/full at 400
+measure complete answers (baseline core had one missing of 813 requests).
+
+| MTP depth | Boot s | KV tokens | Smoke | C1 1k | C4 1k | C8 1k | C1 32k | Warm 32k C1 | Draft acc | Per-position (1k C1) | Out/step |
+|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---|---:|
+| 0 | 301 | 5,481,107 | 10/10 | 76.4 | 160.8 | 218.1 | 48.2 | 80.7 | n/a | n/a | n/a |
+| 1 | 321 | 4,030,069 | 10/10 | 92.4 | 178.2 | 239.7 | 53.9 | 92.4 | 0.689 | [0.689] | 1.689 |
+| **2** | **326** | **3,826,285** | **10/10** | **101.1** | **178.3** | **240.4** | **57.2** | **108.2** | **0.637** | **[0.752, 0.522]** | **2.274** |
+| 3 | 326 | 3,729,745 | 10/10 | 96.4 | 176.6 | 239.0 | 53.8 | 98.1 | 0.465 | [0.698, 0.415, 0.283] | 2.396 |
+| 4 | 331 | 3,704,968 | 10/10 | 92.2 | 174.8 | 235.8 | 55.9 | 93.0 | 0.381 | [0.673, 0.416, 0.287, 0.149] | 2.525 |
+
+MTP-2 won: depth 1 gains throughput over 0; depth 3/4 gain accepted
+output per step (2.40/2.52) and slightly more KV usage but lose C1 and warm
+throughput. All depths kept KV >= 3.7M (above 2.5M target) and passed smoke.
+
+Graph/seqs sweep on MTP-2 (`(max_num_seqs, max_cudagraph_capture_size)`):
+
+| Seqs / capture | Boot s | KV tokens | Smoke | C1 1k | C4 1k | C8 1k | C1 32k | Warm 32k C1 |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| **128 / 512** | 326 | 3,826,285 | 10/10 | **101.1** | 178.3 | 240.4 | 57.2 | 108.2 |
+| 64 / 256 | 311 | 4,098,138 | 10/10 | 97.2 | 182.5 | 237.3 | 56.5 | 99.2 |
+| 32 / 128 | 301 | 4,183,207 | 10/10 | 98.2 | 178.0 | 241.1 | 56.1 | 108.4 |
+| 128 / 256 | 316 | 3,944,643 | 9/10 (vision flake) | 99.7 | 181.6 | 239.9 | 55.5 | 107.6 |
+
+Smaller captures increase KV headroom by up to 357k tokens (+9.3%) but do
+not improve wall-clock throughput consistently. Capture configuration
+changes the boot-log KV token count meaning and is recorded per config.
+MTP-2 with 128 seqs / capture 512 remains the finalist going into Task 6.
 
 ## Concurrency, prefill, cold start (Task 6)
 
@@ -211,11 +245,29 @@ Pending.
 
 ## FlashInfer MoE tactics (Task 7)
 
-Pending.
+- Audit result: `cute_dsl_moe.py` selects tactics from
+  `cute_dsl_moe_configs/E=512,top_k=10,H=1536,N={N},device_name=NVIDIA_GB300,dtype=w4a8.json`.
+  Checked-in files cover only N=1792 for H=1536 (plus other model shapes);
+  the remaining pruned widths (1920-7168) run the default tactic. The only
+  alternative is the global `kernel_config.enable_flashinfer_autotune`
+  switch, not a shape-specific tactic control.
+- Ruling: no supported shape-specific tactic knob exists; no source or
+  dependency change was made unattended. Recorded negative result; a
+  global-autotune trial or adding a checked-in tactic table is a follow-up
+  requiring approval and a rebuild.
 
 ## KV cache and HBM headroom (Task 8)
 
-Pending.
+- `MistralSparseMQABackend.supported_kv_cache_dtypes` is limited to
+  `auto`, `bfloat16`, and `fp8_ds_mla`. Baseline uses `fp8_ds_mla` (the
+  compact 528-byte row format); `auto`/`bfloat16` would use more memory, not
+  less. No other KV dtype is compatible with this hybrid GDN/MLA backend;
+  no unverified flags, CPU offload, or system settings were changed.
+- Baseline measured 3,729,745 KV tokens (3.56x at 1,048,576), 49.64 GiB
+  available KV, 197.36 GiB weights/non-torch, 2.5 GiB peak activation,
+  6.95 GiB CUDA graph on a 256,703 MiB card. MTP-2 measured 3,826,285 tokens;
+  graph configurations measured 3.94-4.18M tokens with lower concurrency/
+  capture. No compatible KV change exists to test; recorded as measured no-go.
 
 ## Quality gate, final matrix, decision (Task 9)
 
