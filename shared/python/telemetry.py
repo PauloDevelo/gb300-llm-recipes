@@ -85,6 +85,7 @@ class NvidiaSmiSampler:
         "clocks_event_reasons.active",
     )
     NUMERIC_FIELDS = frozenset(FIELDS[2:-1])
+    OPTIONAL_NUMERIC_FIELDS = frozenset({"temperature.memory"})
 
     def __init__(self, *, runner: Callable = subprocess.run):
         self.runner = runner
@@ -163,6 +164,8 @@ def validate_gpu_sample(sample: dict[str, Any]) -> None:
             raise TelemetryError("GPU name must be non-empty")
         for field in NvidiaSmiSampler.NUMERIC_FIELDS:
             value = gpu[field]
+            if value is None and field in NvidiaSmiSampler.OPTIONAL_NUMERIC_FIELDS:
+                continue
             if (
                 isinstance(value, bool)
                 or not isinstance(value, (int, float))

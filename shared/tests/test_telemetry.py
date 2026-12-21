@@ -58,6 +58,25 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(sample["gpus"][1]["utilization.gpu"], 25.0)
         self.assertNotIn("uuid", sample["gpus"][0])
 
+    def test_nvidia_smi_preserves_na_optional_memory_temperature(self):
+        telemetry = self.telemetry_module()
+
+        def runner(*args, **kwargs):
+            return subprocess.CompletedProcess(
+                args=args[0],
+                returncode=0,
+                stdout=(
+                    "0, NVIDIA GB300, 1000, 256703, 75, 50, 1500, 1400, 500, 1000, 55, 45, None\n"
+                    "1, NVIDIA RTX PRO 2000, 100, 16311, 25, 10, 1200, 1000, 50, 100, 40, N/A, None\n"
+                ),
+                stderr="",
+            )
+
+        sample = telemetry.NvidiaSmiSampler(runner=runner)()
+        self.assertEqual(len(sample["gpus"]), 2)
+        self.assertIsNone(sample["gpus"][1]["temperature.memory"])
+        self.assertEqual(sample["gpus"][1]["temperature.gpu"], 40.0)
+
     def test_recorder_rejects_invalid_intervals(self):
         telemetry = self.telemetry_module()
         for value in (float("nan"), float("inf"), float("-inf"), 0, -1, True):
