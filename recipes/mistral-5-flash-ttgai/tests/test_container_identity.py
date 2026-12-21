@@ -21,6 +21,7 @@ def actual_identity(expected):
             "Cmd": expected["launch_args"],
             "Entrypoint": expected["entrypoint"],
             "Env": [f"{key}={value}" for key, value in expected["environment"].items()],
+            "StopTimeout": expected["stop_timeout"],
         },
         "HostConfig": {
             "NetworkMode": expected["network_mode"],
@@ -31,7 +32,6 @@ def actual_identity(expected):
                 }
             ],
             "RestartPolicy": {"Name": expected["restart_policy"]},
-            "StopTimeout": expected["stop_timeout"],
             "Ulimits": [
                 {
                     "Name": "memlock",
@@ -97,6 +97,7 @@ class ContainerIdentityTests(unittest.TestCase):
                 lambda actual: actual["Mounts"][0].__setitem__("Source", "/wrong"),
                 lambda actual: actual["Config"].__setitem__("Cmd", ["serve", "/model", "--port", "9999"]),
                 lambda actual: actual["HostConfig"].__setitem__("NetworkMode", "bridge"),
+                lambda actual: actual["Config"].__setitem__("StopTimeout", 999),
             )
             for mutate in mutations:
                 with self.subTest(mutate=mutate):

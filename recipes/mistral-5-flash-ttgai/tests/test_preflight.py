@@ -103,6 +103,13 @@ class PreflightCliTests(unittest.TestCase):
         self.assertNotIn("private-container", str(caught))
         self.assertNotIn("cmd=", str(caught))
 
+    def test_page_size_uses_sysconf_with_fallback(self):
+        module = self.preflight_module()
+        with mock.patch.object(module.os, "sysconf", create=True, return_value=65536):
+            self.assertEqual(module._page_size(), 65536)
+        with mock.patch.object(module.os, "sysconf", create=True, side_effect=OSError):
+            self.assertGreater(module._page_size(), 0)
+
     def test_selector_rejects_nonfinite_gpu_memory(self):
         module = self.preflight_module()
         snapshot = valid_snapshot()

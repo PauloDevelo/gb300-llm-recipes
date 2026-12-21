@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import math
+import mmap
 import os
 import platform
 import re
@@ -34,6 +35,17 @@ GPU_UUID_PATTERN = re.compile(
     r"^GPU-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
     r"[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
 )
+
+
+def _page_size() -> int:
+    fallback = getattr(mmap, "PAGESIZE", 4096)
+    if not isinstance(fallback, int) or fallback <= 0:
+        fallback = 4096
+    try:
+        value = os.sysconf("SC_PAGE_SIZE")
+    except (AttributeError, OSError, ValueError):
+        return fallback
+    return int(value) if isinstance(value, int) and value > 0 else fallback
 
 
 def select_mistral_gpu(
@@ -141,7 +153,7 @@ def collect_snapshot(
     return {
         "system": platform.system(),
         "machine": platform.machine(),
-        "page_size": os.getpagesize(),
+        "page_size": _page_size(),
         "driver_version": driver_version,
         "coherency_parameter": coherency_parameter,
         "gpus": gpus,

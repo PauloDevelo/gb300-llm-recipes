@@ -149,7 +149,7 @@ def _normalize_actual(inspection: Any, expected: dict[str, Any]) -> dict[str, An
         },
         "mounts": _actual_mounts(record["Mounts"]),
         "restart_policy": host["RestartPolicy"]["Name"],
-        "stop_timeout": host["StopTimeout"],
+        "stop_timeout": config["StopTimeout"],
         "memlock": _memlock(host["Ulimits"]),
     }
 
