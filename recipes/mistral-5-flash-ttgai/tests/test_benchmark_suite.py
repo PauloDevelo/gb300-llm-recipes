@@ -63,6 +63,17 @@ class SuiteHandler(QuietHandler):
         self.wfile.flush()
 
 
+class TokenizeSequenceHandler(QuietHandler):
+    def do_POST(self):
+        payload = read_json(self)
+        self.server.payloads.append(payload)
+        if self.server.counts:
+            count = self.server.counts.pop(0)
+        else:
+            count = self.server.fallback
+        send_json(self, 200, {"count": count})
+
+
 class BenchmarkSuiteTests(unittest.TestCase):
     def suite_module(self):
         path = RECIPE / "scripts" / "benchmark_suite.py"
@@ -175,6 +186,39 @@ class BenchmarkSuiteTests(unittest.TestCase):
                 suite.expand_profile(duplicate, "bad")
             with self.assertRaises(suite.SuiteError):
                 suite.expand_profile(duplicate, "missing")
+
+    def test_probe_median_accepts_single_outlier_and_rejects_out_of_band(self):
+        suite = self.suite_module()
+        with running_server(TokenizeSequenceHandler) as (base, server):
+            server.payloads = []
+            server.counts = [1000, 1100, 1024]
+            server.fallback = 1024
+            metrics = suite.probe_prompt_tokens(
+                base,
+                "test-model",
+                "code-json",
+                5,
+                1024,
+                nonce="n",
+                timeout=5,
+            )
+            self.assertEqual(metrics["prompt_tokens"], 1024)
+            self.assertEqual(metrics["samples"], [1000, 1100, 1024])
+            self.assertEqual(metrics["min"], 1000)
+            self.assertEqual(metrics["max"], 1100)
+            self.assertEqual(len(server.payloads), 3)
+
+            server.counts = [1100, 1120, 1150]
+            with self.assertRaises(suite.SuiteError):
+                suite.probe_prompt_tokens(
+                    base,
+                    "test-model",
+                    "code-json",
+                    5,
+                    1024,
+                    nonce="n",
+                    timeout=5,
+                )
 
     def test_cache_cold_uses_unique_nonces(self):
         suite = self.suite_module()

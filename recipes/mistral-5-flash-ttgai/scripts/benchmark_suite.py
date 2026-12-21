@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import statistics
 import sys
 import uuid
 from pathlib import Path
@@ -367,6 +368,40 @@ def _validate_cell(
     return result
 
 
+def probe_prompt_tokens(
+    root: str,
+    model: str,
+    family: str,
+    line_count: int,
+    target_tokens: int,
+    *,
+    nonce: str,
+    timeout: float,
+) -> dict[str, Any]:
+    """Sample three prompts and accept when their median is within 5%."""
+
+    if not isinstance(nonce, str) or not nonce:
+        raise SuiteError("probe nonce must be a non-empty string")
+    samples = []
+    for index in range(3):
+        probe = workloads.build_prompt(
+            family, line_count, nonce=f"{nonce}-probe-{index}"
+        )
+        samples.append(workloads.count_tokens(root, model, probe, timeout))
+    median = int(statistics.median(samples))
+    if abs(median - target_tokens) > max(1, target_tokens * 0.05):
+        raise SuiteError(
+            f"calibrated prompt tokens {median} outside 5% band for "
+            f"{family} {target_tokens}"
+        )
+    return {
+        "prompt_tokens": median,
+        "samples": samples,
+        "min": min(samples),
+        "max": max(samples),
+    }
+
+
 def run_suite(
     base: str,
     root: str,
@@ -426,21 +461,23 @@ def run_suite(
             nonce=f"{base_nonce}-cal-{family}-{length}",
             timeout=timeout,
         )
-        probe = workloads.build_prompt(
-            family, line_count, nonce=f"{base_nonce}-probe-{family}-{length}"
+        metrics = probe_prompt_tokens(
+            root,
+            model,
+            family,
+            line_count,
+            length,
+            nonce=f"{base_nonce}-{family}-{length}",
+            timeout=timeout,
         )
-        tokens = workloads.count_tokens(root, model, probe, timeout)
-        tolerance = max(1, length * 0.05)
-        if abs(tokens - length) > tolerance:
-            raise SuiteError(
-                f"calibrated prompt tokens {tokens} outside 5% band for {family} {length}"
-            )
         entry = {
             "family": family,
             "input_length": length,
             "line_count": line_count,
-            "prompt_tokens": tokens,
-            "cache_eligible": tokens >= block_size,
+            "prompt_tokens": metrics["prompt_tokens"],
+            "probe_min": metrics["min"],
+            "probe_max": metrics["max"],
+            "cache_eligible": metrics["prompt_tokens"] >= block_size,
         }
         calibrations[(family, length)] = entry
         calibration_list.append(entry)
