@@ -42,7 +42,12 @@ Overnight unattended execution of the roadmap in `docs/TUNING.md`, started
 - `Task 5`: MTP depths 0-4 and graph/seqs sweep complete; MTP-2
   (128 seqs, capture 512) selected. Evidence in
   `evidence/optimization/sweeps/{mtp,graph}/`.
-- `Task 6` through `Task 9`: running/pending.
+- `Task 6`: prefill 8192 selected; cold-start warm 326 s vs fresh 811 s;
+  finalist is MTP-2, 128 seqs, capture 512, 8192 batched tokens. Final
+  validation is starting (lane stays running).
+- `Task 7` / `Task 8`: source audits complete; no shape-specific tactic
+  control and no compatible smaller KV dtype (both recorded as no-go).
+- `Task 9`: final smoke/quality/needle/full-matrix in progress.
 
 ## Host profile (sanitized)
 
@@ -241,7 +246,35 @@ MTP-2 with 128 seqs / capture 512 remains the finalist going into Task 6.
 
 ## Concurrency, prefill, cold start (Task 6)
 
-Pending.
+Prefill/batched-token sweep on MTP-2 128/512 using a `prefill` suite
+(screen cells plus summarize-qa cold C1 at 131k/524k/950k):
+
+| Batched tokens | Boot s | KV tokens | Smoke | 32k C1 TTFT/tok/s | 32k C4 | 32k C8 | 131k TTFT | 524k TTFT | 950k TTFT |
+|---:|---:|---:|---|---|---|---|---:|---:|---:|
+| 4096 | 296 | 4,199,852 | 10/10 | 1.747 s / 50.1 | 5.087 s / 61.2 | 9.046 s / 64.4 | 6.432 s | 28.932 s | 80.327 s |
+| **8192** | **321** | **3,826,285** | **10/10** | **1.433 s / 58.7** | **4.138 s / 77.5** | **7.052 s / 84.7** | **5.507 s** | **26.877 s** | **76.560 s** |
+| 16384 | 326 | 3,032,918 | 10/10 | 1.470 s / 54.9 | 4.781 s / 77.5 | 7.538 s / 85.0 | 5.121 s | 27.047 s | 77.076 s |
+
+Long-context aggregate tok/s is noisy because variable reasoning length
+changes completion tokens across runs; TTFT is the direct prefill metric.
+8192 wins overall; 16384 loses 793k KV tokens (still above 2.5M target) for
+no consistent TTFT gain. Chunked prefill cannot be disabled for 1M-token
+prompts with 8192 batched tokens (a single prompt exceeds the budget).
+`enable_prompt_tokens_details` stayed enabled; smoke's cache-hit checks
+pass for all configs.
+
+Cold-start test (identical finalist config, no OS cache drop):
+
+| Boot cache | External boot s | Engine init s | KV tokens | Swap used |
+|---|---:|---:|---:|---:|
+| Persistent warm cache | 326 | 144.99 | 3,826,285 | 3,880 MiB |
+| Fresh empty cache dir | 811 | 235.64 | 3,826,285 | 3,880 MiB |
+
+Finalist: MTP-2, 128 seqs, capture 512, batched tokens 8192, CPU offload 0,
+1M context, prefix caching, prompt-token details enabled, runtime
+`--per-request-spec-decode-metrics summary`. Evidence:
+`evidence/optimization/cold-start.json` and
+`evidence/optimization/sweeps/prefill/`.
 
 ## FlashInfer MoE tactics (Task 7)
 
