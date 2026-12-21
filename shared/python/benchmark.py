@@ -27,6 +27,26 @@ class Measurement:
     chunk_timestamps: tuple[float, ...] = ()
 
 
+def cached_tokens_from_usage(usage: Any) -> int | None:
+    """Read prompt_tokens_details.cached_tokens or return None when absent."""
+
+    if usage is None:
+        return None
+    if not isinstance(usage, dict):
+        raise ValueError("usage must be an object")
+    details = usage.get("prompt_tokens_details")
+    if details is None:
+        return None
+    if not isinstance(details, dict):
+        raise ValueError("prompt_tokens_details must be an object")
+    value = details.get("cached_tokens")
+    if value is None:
+        return None
+    if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+        raise ValueError("cached_tokens must be a non-negative integer or null")
+    return value
+
+
 def _value(measurement: Any, attribute: str) -> Any:
     if isinstance(measurement, Measurement):
         return getattr(measurement, attribute)
@@ -109,6 +129,37 @@ def _summarize_measurements(measurements: list[Any]) -> dict[str, Any]:
     draft = _total(measurements, "draft_tokens")
     verified = _total(measurements, "verified_tokens")
     steps = _total(measurements, "spec_steps")
+    cached_values = [
+        cached_tokens_from_usage(_value(measurement, "usage"))
+        for measurement in measurements
+    ]
+    cached_complete = all(value is not None for value in cached_values)
+    cached_total = sum(cached_values) if cached_complete else None
+    cached_p50 = statistics.median(cached_values) if cached_complete else None
+    histogram = _histogram(measurements)
+    per_position_acceptance = None
+    if histogram is not None:
+        histogram_steps = sum(histogram)
+        if histogram_steps > 0:
+            running = 0
+            positions = []
+            for count in reversed(histogram[1:]):
+                running += count
+                positions.append(running)
+            positions.reverse()
+            per_position_acceptance = [
+                round(count / histogram_steps, 6) for count in positions
+            ]
+    accepted_per_step = (
+        round(accepted / steps, 6)
+        if accepted is not None and steps is not None and steps > 0
+        else None
+    )
+    accepted_output_per_step = (
+        round((accepted + steps) / steps, 6)
+        if accepted is not None and steps is not None and steps > 0
+        else None
+    )
     intervals = [interval for measurement in measurements for interval in _intervals(measurement)]
     per_request_medians = []
     for measurement in measurements:
@@ -133,7 +184,12 @@ def _summarize_measurements(measurements: list[Any]) -> dict[str, Any]:
             if accepted is not None and steps is not None and steps > 0
             else None
         ),
-        "acceptance_histogram": _histogram(measurements),
+        "acceptance_histogram": histogram,
+        "per_position_acceptance": per_position_acceptance,
+        "accepted_draft_tokens_per_spec_step": accepted_per_step,
+        "accepted_output_tokens_per_step": accepted_output_per_step,
+        "cached_tokens_total": cached_total,
+        "cached_tokens_p50": cached_p50,
         "median_ttft_s": round(
             statistics.median(_value(measurement, "ttft_s") for measurement in measurements),
             6,

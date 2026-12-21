@@ -64,7 +64,7 @@ class BenchmarkHandler(QuietHandler):
             if getattr(self.server, "accepted_over_draft", False)
             else 5
         )
-        steps = 0 if getattr(self.server, "zero_steps", False) else 2
+        steps = 0 if getattr(self.server, "zero_steps", False) else 4
         details = (
             {"draft_tokens": 12, "accepted_prediction_tokens": accepted}
             if include_mtp
@@ -76,17 +76,23 @@ class BenchmarkHandler(QuietHandler):
                 "prompt_tokens": 100,
                 "completion_tokens": 7,
                 "total_tokens": 107,
+                "prompt_tokens_details": {
+                    "cached_tokens": getattr(self.server, "cached_tokens", 0)
+                },
                 "completion_tokens_details": details,
             },
         }
         if getattr(self.server, "nonfinite_usage", False):
             second["usage"]["nested"] = float("nan")
         if include_mtp:
+            histogram = getattr(self.server, "bad_histogram", None)
+            if histogram is None:
+                histogram = [0, 3, 1, 0]
             second["metrics"] = {
                 "speculative_decoding": {
-                    "mean_acceptance_length": 3.5,
+                    "mean_acceptance_length": 2.25,
                     "draft_acceptance_rate": 5 / 12,
-                    "acceptance_histogram": [1, 1],
+                    "acceptance_histogram": histogram,
                     "num_spec_steps": steps,
                     "num_accepted_draft_tokens": accepted,
                     "num_draft_tokens": 12,
@@ -166,12 +172,14 @@ class BenchmarkCliTests(unittest.TestCase):
             self.assertEqual(first["accepted_draft_tokens"], 5)
             self.assertEqual(first["draft_tokens"], 12)
             self.assertEqual(first["verified_tokens"], 10)
-            self.assertEqual(first["spec_steps"], 2)
-            self.assertEqual(first["acceptance_histogram"], (1, 1))
+            self.assertEqual(first["spec_steps"], 4)
+            self.assertEqual(first["acceptance_histogram"], (0, 3, 1, 0))
             self.assertEqual(first["usage"]["completion_tokens_details"]["draft_tokens"], 12)
             self.assertEqual(len(first["chunk_timestamps"]), 2)
             self.assertEqual(report["cells"][0]["summary"]["draft_acceptance_rate"], round(5 / 12, 6))
-            self.assertEqual(report["cells"][0]["summary"]["mean_acceptance_length"], 3.5)
+            self.assertEqual(report["cells"][0]["summary"]["mean_acceptance_length"], 2.25)
+            self.assertEqual(report["cells"][0]["summary"]["cached_tokens_p50"], 0)
+            self.assertEqual(report["cells"][0]["summary"]["cached_tokens_total"], 0)
 
     def test_warm_cache_reuses_prompt_within_cell(self):
         benchmark = self.benchmark_module()
@@ -405,6 +413,68 @@ class BenchmarkCliTests(unittest.TestCase):
                 report = json.loads(out.read_text(encoding="utf-8"))
                 self.assertEqual(len(report["cells"]), 1)
                 self.assertEqual(report["config"]["max_tokens"], 20)
+
+
+    def test_benchmark_accepts_prompt_builder(self):
+        benchmark = self.benchmark_module()
+        with running_server(BenchmarkHandler) as (base, server):
+            server.payloads = []
+            report = self.run_one(
+                benchmark,
+                base,
+                prompt="ignored",
+                prompt_builder=lambda nonce: f"Custom prompt {nonce}",
+            )
+            first = self.measurements(report)[0]
+            self.assertEqual(len(server.payloads), 1)
+            self.assertEqual(
+                server.payloads[0]["messages"][0]["content"],
+                f"Custom prompt {first['nonce']}",
+            )
+
+    def test_prompt_builder_must_be_callable(self):
+        benchmark = self.benchmark_module()
+        with running_server(BenchmarkHandler) as (base, server):
+            server.payloads = []
+            with self.assertRaises(ValueError):
+                self.run_one(benchmark, base, prompt_builder="not callable")
+            self.assertEqual(server.payloads, [])
+
+    def test_mtp_per_position_and_per_step_metrics(self):
+        benchmark = self.benchmark_module()
+        with running_server(BenchmarkHandler) as (base, server):
+            server.payloads = []
+            report = self.run_one(
+                benchmark,
+                base,
+                concurrency=(1,),
+                repetitions=2,
+                warmup=0,
+            )
+            summary = report["cells"][0]["summary"]
+            self.assertEqual(summary["accepted_draft_tokens_per_spec_step"], 1.25)
+            self.assertEqual(summary["accepted_output_tokens_per_step"], 2.25)
+            self.assertEqual(summary["per_position_acceptance"], [1.0, 0.25, 0.0])
+            self.assertEqual(summary["cached_tokens_p50"], 0)
+            self.assertEqual(summary["cached_tokens_total"], 0)
+
+    def test_malformed_acceptance_histogram_rejected(self):
+        benchmark = self.benchmark_module()
+        with running_server(BenchmarkHandler) as (base, server):
+            for bad in (
+                ["bad", 3, 1, 0],
+                [-1, 3, 1, 0],
+                [0, 3],
+                [],
+                [0, 3.0, 1, 0],
+            ):
+                with self.subTest(bad=bad):
+                    server.payloads = []
+                    server.bad_histogram = bad
+                    with self.assertRaises(ValueError):
+                        self.run_one(benchmark, base)
+            server.bad_histogram = None
+            self.run_one(benchmark, base)
 
 
 if __name__ == "__main__":

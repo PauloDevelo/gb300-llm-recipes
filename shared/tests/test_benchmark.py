@@ -101,6 +101,57 @@ class BenchmarkTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     benchmark.summarize_trial(0, 1.0, [measurement])
 
+    def test_summary_includes_cached_token_and_mtp_derived_fields(self):
+        benchmark = self.benchmark_module()
+        measurement = make_measurement(
+            benchmark,
+            trial=0,
+            index=0,
+            ttft_s=0.1,
+            total_s=0.5,
+            prompt_tokens=100,
+            completion_tokens=7,
+            accepted_draft_tokens=5,
+            draft_tokens=12,
+            verified_tokens=10,
+            spec_steps=4,
+            acceptance_histogram=[0, 3, 1, 0],
+            usage={"prompt_tokens_details": {"cached_tokens": 1984}},
+            chunk_timestamps=(0.1, 0.2),
+        )
+        report = benchmark.summarize_trial(0, 1.0, [measurement])
+        self.assertEqual(report["cached_tokens_p50"], 1984)
+        self.assertEqual(report["cached_tokens_total"], 1984)
+        self.assertEqual(report["per_position_acceptance"], [1.0, 0.25, 0.0])
+        self.assertEqual(report["accepted_draft_tokens_per_spec_step"], 1.25)
+        self.assertEqual(report["accepted_output_tokens_per_step"], 2.25)
+
+    def test_missing_or_malformed_cached_tokens(self):
+        benchmark = self.benchmark_module()
+        measurement = make_measurement(
+            benchmark,
+            trial=0,
+            index=0,
+            ttft_s=0.1,
+            total_s=0.5,
+            prompt_tokens=100,
+            completion_tokens=7,
+            usage={},
+            chunk_timestamps=(0.1, 0.2),
+        )
+        report = benchmark.summarize_trial(0, 1.0, [measurement])
+        self.assertIsNone(report["cached_tokens_p50"])
+        self.assertIsNone(report["cached_tokens_total"])
+        for bad in (
+            {"prompt_tokens_details": []},
+            {"prompt_tokens_details": {"cached_tokens": "1984"}},
+            {"prompt_tokens_details": {"cached_tokens": -1}},
+        ):
+            with self.subTest(bad=bad):
+                object.__setattr__(measurement, "usage", bad)
+                with self.assertRaises(ValueError):
+                    benchmark.summarize_trial(0, 1.0, [measurement])
+
     def test_run_cell_rejects_invalid_controls(self):
         benchmark = self.benchmark_module()
         for name, value in (

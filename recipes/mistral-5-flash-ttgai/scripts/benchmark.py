@@ -73,8 +73,16 @@ def _merge_record(current: dict, incoming: dict, label: str) -> dict:
 
 
 def _speculative_fields(usage: dict, metrics: dict) -> dict:
+    if not isinstance(usage, dict):
+        raise ValueError("usage must be an object")
+    if not isinstance(metrics, dict):
+        raise ValueError("metrics must be an object")
     details = usage.get("completion_tokens_details") or {}
+    if not isinstance(details, dict):
+        raise ValueError("completion_tokens_details must be an object")
     speculative = metrics.get("speculative_decoding") or {}
+    if not isinstance(speculative, dict):
+        raise ValueError("speculative_decoding metrics must be an object")
     legacy_accepted = _optional_integer(details, "accepted_prediction_tokens")
     legacy_draft = _optional_integer(details, "draft_tokens")
     spec_accepted = _optional_integer(speculative, "num_accepted_draft_tokens")
@@ -93,9 +101,19 @@ def _speculative_fields(usage: dict, metrics: dict) -> dict:
         raise ValueError("nonzero draft tokens cannot have zero spec steps")
     histogram = speculative.get("acceptance_histogram")
     if histogram is not None:
-        if not isinstance(histogram, list):
-            raise ValueError("acceptance_histogram must be an array or null")
+        if not isinstance(histogram, list) or not histogram:
+            raise ValueError("acceptance_histogram must be a non-empty array or null")
         histogram = tuple(_integer(value, "acceptance_histogram") for value in histogram)
+        histogram_steps = sum(histogram)
+        if steps is not None and histogram_steps != steps:
+            raise ValueError("acceptance_histogram total must match spec steps")
+        if (
+            accepted is not None
+            and sum(index * count for index, count in enumerate(histogram)) != accepted
+        ):
+            raise ValueError(
+                "acceptance_histogram must account for accepted draft tokens"
+            )
     return {
         "accepted_draft_tokens": accepted,
         "draft_tokens": draft,
@@ -118,8 +136,11 @@ def _run_benchmark(
     top_p: float = 1.0,
     reasoning_effort: str = "low",
     prompt: str = DEFAULT_PROMPT,
+    prompt_builder: Callable[[str], str] | None = None,
     timeout: float = 600,
 ) -> dict:
+    if prompt_builder is not None and not callable(prompt_builder):
+        raise ValueError("prompt_builder must be callable or None")
     if cache_mode not in ("cold", "warm"):
         raise ValueError("cache_mode must be 'cold' or 'warm'")
     if not concurrency or any(
@@ -164,7 +185,12 @@ def _run_benchmark(
                 if cache_mode == "warm"
                 else uuid.uuid4().hex
             )
-            full_prompt = f"Benchmark nonce: {nonce}\n{prompt}"
+            if prompt_builder is not None:
+                full_prompt = prompt_builder(nonce)
+                if not isinstance(full_prompt, str) or not full_prompt:
+                    raise ValueError("prompt_builder must return a non-empty string")
+            else:
+                full_prompt = f"Benchmark nonce: {nonce}\n{prompt}"
             payload = {
                 "model": model,
                 "messages": [{"role": "user", "content": full_prompt}],
@@ -262,10 +288,13 @@ def run_benchmark(
     top_p: float = 1.0,
     reasoning_effort: str = "low",
     prompt: str = DEFAULT_PROMPT,
+    prompt_builder: Callable[[str], str] | None = None,
     timeout: float = 600,
     sampler: Callable | None = None,
     telemetry_interval: float = 1.0,
 ) -> dict:
+    if prompt_builder is not None and not callable(prompt_builder):
+        raise ValueError("prompt_builder must be callable or None")
     recorder = (
         TelemetryRecorder(sampler, interval=telemetry_interval)
         if sampler is not None
@@ -286,6 +315,7 @@ def run_benchmark(
             top_p=top_p,
             reasoning_effort=reasoning_effort,
             prompt=prompt,
+            prompt_builder=prompt_builder,
             timeout=timeout,
         )
     finally:
