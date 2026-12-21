@@ -1,0 +1,166 @@
+{
+  "ok": false,
+  "passed": 9,
+  "total": 10,
+  "results": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "models",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "mistral-5-flash"
+        ],
+        "max_model_len": 1048576,
+        "context_length": null
+      }
+    },
+    {
+      "name": "chat-nonstream",
+      "ok": true,
+      "detail": {
+        "text": "PONG",
+        "elapsed_s": 3.025187262101099,
+        "usage": {
+          "prompt_tokens": 21,
+          "total_tokens": 38,
+          "completion_tokens": 17,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 12
+          }
+        },
+        "reasoning": true
+      }
+    },
+    {
+      "name": "chat-stream",
+      "ok": true,
+      "detail": {
+        "chunks": 12,
+        "done": true,
+        "content": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "elapsed_s": 0.5083286690060049,
+        "first": "{\"id\":\"chatcmpl-8de355a8886c2b1b\",\"object\":\"chat.completion.chunk\",\"created\":1797846001,\"model\":\"mistral-5-flash\",\"choic"
+      }
+    },
+    {
+      "name": "cache-hit-nonstream",
+      "ok": true,
+      "detail": {
+        "first": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 1984,
+          "prompt_tokens": 3960
+        },
+        "second": {
+          "cached_tokens": 1984,
+          "created_cache_tokens": 0,
+          "prompt_tokens": 3960
+        },
+        "elapsed_s": 0.5065758610144258
+      }
+    },
+    {
+      "name": "cache-hit-stream",
+      "ok": true,
+      "detail": {
+        "cached_tokens": 1984,
+        "created_cache_tokens": 0,
+        "prompt_tokens": 3960,
+        "stream_usage_present": true,
+        "chunks": 8,
+        "elapsed_s": 0.5514675979502499
+      }
+    },
+    {
+      "name": "reasoning-high",
+      "ok": true,
+      "detail": {
+        "elapsed_s": 1.1983579921070486,
+        "text": "Break 23 into 20 + 3:\n\n\\[\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times 3) = 340 + 51 = 391\n\\]\n\n**Answer: 391**",
+        "reasoning_len": 383,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 212,
+          "completion_tokens": 184,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 119
+          }
+        }
+      }
+    },
+    {
+      "name": "reasoning-max",
+      "ok": true,
+      "detail": {
+        "elapsed_s": 1.4393649180419743,
+        "text": "17 \u00d7 23 = 17 \u00d7 (20 + 3)  \n= (17 \u00d7 20) + (17 \u00d7 3)  \n= 340 + 51  \n= 391\n\n**Answer: 391**",
+        "reasoning_len": 580,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 234,
+          "completion_tokens": 206,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 156
+          }
+        }
+      }
+    },
+    {
+      "name": "tool-call",
+      "ok": true,
+      "detail": {
+        "finish": "tool_calls",
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}",
+        "elapsed_s": 0.6741215342190117
+      }
+    },
+    {
+      "name": "vision",
+      "ok": false,
+      "detail": {
+        "attempts": [
+          {
+            "text": "white",
+            "elapsed_s": 1.1782995238900185,
+            "status": 200
+          },
+          {
+            "text": "gray",
+            "elapsed_s": 0.6582650081254542,
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "model": "mistral-5-flash"
+}

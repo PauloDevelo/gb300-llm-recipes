@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "profile": "pre-r610-full-coherent",
+  "coherency_status": "tested",
+  "gpu": {
+    "name": "NVIDIA GB300",
+    "memory.total": 256703.0,
+    "addressing_mode": "ATS"
+  },
+  "resources": {
+    "mem_available_gib": 693.55,
+    "disk_free_gib": 248.42,
+    "swap_used_mib": 3880.12,
+    "checkpoint_gib": 195.55
+  }
+}

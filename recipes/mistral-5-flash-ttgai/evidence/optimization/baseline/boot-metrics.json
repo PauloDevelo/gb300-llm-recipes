@@ -1,0 +1,104 @@
+{
+  "source": {
+    "file": "boot-baseline.log",
+    "sha256": "84f075e14e3979c960c1f8f65a72115cc68c725511d0701e115e8608c6f14242",
+    "sanitization": "Raw container log is not published; structured fields only, no host identifiers or GPU UUIDs."
+  },
+  "model": "TTGAI/NemoChonk-Flash-422B-A24B-MXFP4-MXFP8-1xB300",
+  "revision": "ad015955e04c32b54ed38f74f515667fb73bdd0e",
+  "image": {
+    "ref": "localhost/mistral5-vllm:16916ca-ttgai-pruned",
+    "id": "sha256:03f022afc062dbb0f9ed41da8b5d2e45ae1bf0291d7763e7a8cc4bf7f2b92c44",
+    "limitation": "Trial overlay image used after the clean-build version assertion failure."
+  },
+  "host_profile": {
+    "kernel": "7.0.0-1024-nvidia-64k",
+    "page_size_bytes": 65536,
+    "coherent_gpu_memory_mode": "",
+    "driver": "595.99.02",
+    "gpu": "NVIDIA GB300",
+    "hbm_total_mib": 256703,
+    "boot_seconds": 842,
+    "swap_used_before_mib": 3880,
+    "swap_used_after_mib": 3880,
+    "gpu_used_after_load_mib": 254546,
+    "numa_nodes": 9,
+    "numa_node0_size_mb": 506308,
+    "numa_node1_size_mb": 255488,
+    "booking_state": "clear"
+  },
+  "engine": {
+    "version": "v0.1.dev1+g16916ca8d",
+    "dtype": "torch.bfloat16",
+    "max_model_len": 1048576,
+    "quantization": "mistral_modelopt_mxfp8_mxfp4_mxfp8_routed_experts",
+    "tensor_parallel_size": 1,
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "max_num_seqs": 128,
+    "max_num_batched_tokens": 8192,
+    "max_cudagraph_capture_size": 512,
+    "speculative_config": {
+      "method": "mtp",
+      "num_spec_tokens": 3
+    },
+    "attention_block_size_tokens": 1984
+  },
+  "launch_overrides_for_program": {
+    "per_request_spec_decode_metrics": "summary",
+    "note": "Set for optimization runs so per-request MTP acceptance metrics are captured; baseline trial used the engine default."
+  },
+  "memory": {
+    "weights_non_torch_gib": 197.36,
+    "peak_activation_gib": 2.5,
+    "cudagraph_gib": 6.95,
+    "available_kv_gib": 49.64,
+    "kv_cache_tokens": 3729745,
+    "max_concurrency_at_max_len": 3.56,
+    "max_concurrency_context_tokens": 1048576,
+    "memory_after_warmup_free_gib": 41.61,
+    "kv_committed_after_warmup_gib": 0.03,
+    "transient_activation_reserve_gib": 8.58,
+    "extended_kv_blocks": 1967,
+    "extended_kv_gib": 31.18,
+    "init_engine_seconds": 242.82,
+    "gpu_startup_free_gib": 246.05,
+    "gpu_total_gib": 249.5,
+    "kv_lcm_block_size": 1984,
+    "draft_metadata_fallback_backends": "MISTRAL_SPARSE_MQA"
+  },
+  "pruned_widths_observed": [
+    1792,
+    1920,
+    2304,
+    2560,
+    3072,
+    3328,
+    3712,
+    4224,
+    5248,
+    5760,
+    6144,
+    6272,
+    6656,
+    7040,
+    7168
+  ],
+  "source_lines": {
+    "non_default_args": 8,
+    "registered_backend": 12,
+    "engine_config": 26,
+    "block_size": 285,
+    "kv_groups": null,
+    "available_kv": 293,
+    "kv_lcm": 295,
+    "draft_metadata_note": 297,
+    "memory": 463,
+    "after_warmup": 465,
+    "kv_tokens": 466,
+    "extended_kv": 467,
+    "init_engine": 468,
+    "startup_complete": 517
+  }
+}

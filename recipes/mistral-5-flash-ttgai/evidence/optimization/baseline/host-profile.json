@@ -1,0 +1,18 @@
+{
+  "kernel": "7.0.0-1024-nvidia-64k",
+  "page_size_bytes": 65536,
+  "coherent_gpu_memory_mode": "",
+  "driver": "595.99.02",
+  "gpu": "NVIDIA GB300",
+  "hbm_total_mib": 256703,
+  "swap_used_before_mib": 3880,
+  "swap_used_after_mib": 3880,
+  "gpu_used_after_load_mib": 254546,
+  "boot_seconds": 842,
+  "numa_available_nodes": 9,
+  "numa_node0_size_mb": 506308,
+  "numa_node1_size_mb": 255488,
+  "container_state_after_tests": "running",
+  "booking_state_at_start": "clear",
+  "image_ref": "localhost/mistral5-vllm:16916ca-ttgai-pruned"
+}
