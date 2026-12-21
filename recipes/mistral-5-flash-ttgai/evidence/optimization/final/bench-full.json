@@ -24,7 +24,7 @@
       "top_p": 1.0,
       "reasoning_effort": "low"
     },
-    "attention_block_size_tokens": 1984,
+    "attention_block_size_tokens": 1920,
     "cells": [
       {
         "family": "code-json",
@@ -352,7 +352,7 @@
       }
     ]
   },
-  "config_sha256": "8ab093c086865c96a2f59c1720c3e694f297435be02b84aaf0f9136b90377307",
+  "config_sha256": "4e697359c763bbcb222f8df68dbcb52eee42eb4d29728c01e4f52dceb654e8f4",
   "calibration": [
     {
       "family": "code-json",
@@ -901,7 +901,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -2245,7 +2245,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -4789,7 +4789,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -9709,7 +9709,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -19969,7 +19969,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -35515,7 +35515,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -35944,7 +35944,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -37392,7 +37392,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -39813,7 +39813,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -44842,7 +44842,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -54447,7 +54447,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -70072,7 +70072,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -70527,7 +70527,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -71902,7 +71902,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -74609,7 +74609,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -79503,7 +79503,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -79944,7 +79944,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -81373,7 +81373,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -84047,7 +84047,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -88861,7 +88861,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -89272,7 +89272,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -90590,7 +90590,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -91027,7 +91027,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 32640,
         "max": 130560,
@@ -92370,7 +92370,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 32640,
         "max": 130560,
@@ -92916,7 +92916,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -93451,7 +93451,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 130560,
         "max": 522240,
@@ -94129,7 +94129,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -94941,7 +94941,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 522240,
         "max": 948480,
@@ -95292,7 +95292,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -96219,7 +96219,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -97911,7 +97911,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -101121,7 +101121,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -106996,7 +106996,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -117783,7 +117783,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -118130,7 +118130,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -119051,7 +119051,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -120743,7 +120743,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -123970,7 +123970,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -129865,7 +129865,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -140651,7 +140651,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -141011,7 +141011,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -141967,7 +141967,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -143713,7 +143713,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -147038,7 +147038,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -147400,7 +147400,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -148350,7 +148350,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -150102,7 +150102,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -153290,7 +153290,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -153650,7 +153650,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -154600,7 +154600,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -154964,7 +154964,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 32640,
         "max": 130560,
@@ -155926,7 +155926,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 32640,
         "max": 130560,
@@ -156311,7 +156311,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -156686,7 +156686,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 130560,
         "max": 522240,
@@ -157050,7 +157050,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -157467,7 +157467,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 522240,
         "max": 948480,
@@ -157851,7 +157851,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -158937,7 +158937,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -160917,7 +160917,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -164769,7 +164769,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -172221,7 +172221,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -184819,7 +184819,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -185207,7 +185207,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -186305,7 +186305,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -188280,7 +188280,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -192065,7 +192065,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -199548,7 +199548,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -212117,7 +212117,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -212511,7 +212511,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -213585,7 +213585,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -215587,7 +215587,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -219392,7 +219392,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -219775,7 +219775,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -220886,7 +220886,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -222829,7 +222829,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -226590,7 +226590,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 32640,
@@ -226983,7 +226983,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -228023,7 +228023,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -228411,7 +228411,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 32640,
         "max": 130560,
@@ -229449,7 +229449,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 32640,
         "max": 130560,
@@ -229978,7 +229978,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -230374,7 +230374,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 130560,
         "max": 524160,
@@ -231088,7 +231088,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 0,
         "max": 0,
@@ -231955,7 +231955,7 @@
       "temperature": 0.7,
       "top_p": 1.0,
       "reasoning_effort": "low",
-      "block_size_tokens": 1984,
+      "block_size_tokens": 1920,
       "cache_observed": {
         "min": 524160,
         "max": 948480,
@@ -342712,5 +342712,14 @@
     "warnings": [
       "Non-GB300 GPU activity was detected. Review compute contention and the shared system power budget before comparing trials."
     ]
+  },
+  "post_run_correction": {
+    "field": "attention_block_size_tokens and cache_eligible",
+    "original_block_size_tokens": 1984,
+    "corrected_block_size_tokens": 1920,
+    "source": "boot-metrics engine.attention_block_size_tokens",
+    "reason": "Suite originally read the manifest default 1984 for every config; engine attention block size is MTP-dependent. Corrected from each run boot metrics; cache eligibility booleans were re-evaluated.",
+    "original_config_sha256": "8ab093c086865c96a2f59c1720c3e694f297435be02b84aaf0f9136b90377307",
+    "config_sha256_recomputed": true
   }
 }

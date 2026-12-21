@@ -97,7 +97,7 @@
         "top_p": 1.0,
         "reasoning_effort": "low"
       },
-      "attention_block_size_tokens": 1984,
+      "attention_block_size_tokens": 1920,
       "cells": [
         {
           "family": "reasoning-prose",
@@ -150,7 +150,7 @@
         }
       ]
     },
-    "config_sha256": "459393151cb1f4404c62825c03f2983b69c2f8c798576d4bcc035f304eec98d6",
+    "config_sha256": "44134164a4d1e38c9355eae396ef53831b22ee2e78ac15f6a87fb506933cd6ff",
     "calibration": [
       {
         "family": "reasoning-prose",
@@ -673,7 +673,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -2131,7 +2131,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -4911,7 +4911,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -5379,7 +5379,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -6809,7 +6809,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -9560,7 +9560,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -9936,7 +9936,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -10297,7 +10297,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -10787,7 +10787,7 @@
         "temperature": 0.7,
         "top_p": 1.0,
         "reasoning_effort": "low",
-        "block_size_tokens": 1984,
+        "block_size_tokens": 1920,
         "cache_observed": {
           "min": 0,
           "max": 0,
@@ -26167,6 +26167,15 @@
       ],
       "errors": [],
       "warnings": []
+    },
+    "post_run_correction": {
+      "field": "attention_block_size_tokens and cache_eligible",
+      "original_block_size_tokens": 1984,
+      "corrected_block_size_tokens": 1920,
+      "source": "boot-metrics engine.attention_block_size_tokens",
+      "reason": "Suite originally read the manifest default 1984 for every config; engine attention block size is MTP-dependent. Corrected from each run boot metrics; cache eligibility booleans were re-evaluated.",
+      "original_config_sha256": "459393151cb1f4404c62825c03f2983b69c2f8c798576d4bcc035f304eec98d6",
+      "config_sha256_recomputed": true
     }
   }
 }

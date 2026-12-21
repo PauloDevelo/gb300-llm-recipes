@@ -171,7 +171,7 @@ evidence:
     sha256: 1f8b28ce0bf6f7dc9bac78f85341e40eb2e1fa883fa95d4ee93bff24239fe6d5
     description: Warm and fresh-cache boot comparison for the MTP-2 finalist.
   - path: evidence/optimization/final/bench-full.json
-    sha256: ed76856650a3c6a089f72fd084f8f20b834de81a2da24b4b3be79e35874b7d6f
+    sha256: 920a934c59f207f83d708903df470b21ec1b61d32fa6e57d1fb329e1e97ef24a
     description: Finalist full-matrix benchmark report with raw trials and telemetry.
   - path: evidence/optimization/final/boot-metrics.json
     sha256: 8d700071b4a0cfc8c74d90ba9fefeaf01023898a7f862a1f3db2515820d65919
@@ -195,35 +195,35 @@ evidence:
     sha256: be14f41addcf6e565ed5ac8c4a0e1e7ed10ace74acd383a7fe4772ebc22ab32d
     description: Torch profiler kernel category summaries for C1 1k C1 32k and C8 1k.
   - path: evidence/optimization/sweeps/graph/graph-128-256.json
-    sha256: 8a8be051c9a1182de51d8b20f19b219eca9584a86ca7ebbb700f13b103dd029a
+    sha256: 761eff5167ace7b1afa863b281e5447391ce212735a6af5e2d3f0370439ae0c4
     description: Graph and sequence sweep graph-128-256 on MTP-2 with benchmark and telemetry.
   - path: evidence/optimization/sweeps/graph/graph-32-128.json
-    sha256: ab7acf4daa8fdf44104f115e55f421a787323bfe4072469a67a4277a63e1cc07
+    sha256: 7bf5b7a792f974208f089aa699d72425c704c411f67ddd73afccdc831844ddfc
     description: Graph and sequence sweep graph-32-128 on MTP-2 with benchmark and telemetry.
   - path: evidence/optimization/sweeps/graph/graph-64-256.json
-    sha256: fc7b0f9611626d188a9fc0c59a897fc12eb23d3f0bc5f718f50c378a6dc8f97d
+    sha256: a4aa1f1147e1341873f4b3130bcad9518d1182b3988525987670eee1b2dabefc
     description: Graph and sequence sweep graph-64-256 on MTP-2 with benchmark and telemetry.
   - path: evidence/optimization/sweeps/mtp/mtp0.json
-    sha256: 0b9e887555313f620a9bf80894babb4a435c9f6e313ff04ffbc9b93c834b6300
+    sha256: e3b95df0a65ee081bc968981e0778e80ea68f0d5375b53c581f04264bbd9ed9d
     description: MTP depth 0 sweep config boot metrics smoke and screen benchmark.
   - path: evidence/optimization/sweeps/mtp/mtp1.json
-    sha256: fd633620356964c95ccd34e9330597e77790937e982a0f2eb62d6c48dd28fb3d
+    sha256: d5a7b3499e5e7992ab22fbb83b49032728510a936ea0dee5a85b288dfba705ad
     description: MTP depth 1 sweep config boot metrics smoke and screen benchmark.
   - path: evidence/optimization/sweeps/mtp/mtp2.json
-    sha256: 175cece1d0f9cdb8aee55cf4c3c4909ab2a3dceb5fcba9e8791c457ce3717e25
+    sha256: 4895c37b671c1994718fbc8181c70ca4964be79871d9195b2d8f2dc5c415c626
     description: MTP depth 2 sweep config boot metrics smoke and screen benchmark.
   - path: evidence/optimization/sweeps/mtp/mtp3.json
     sha256: f76bb721e560de7dfbf5f09b5255141f9d3f009065f529cc5c8a5d517961a796
     description: MTP depth 3 sweep config boot metrics smoke and screen benchmark.
   - path: evidence/optimization/sweeps/mtp/mtp4.json
-    sha256: 17c87c8647f7d751cf2d120dc607e1fade4696e688669202c4afba809b77a017
+    sha256: 502306ae7f0d95051e9ede6a2a23c4a031d8b0399132c08edd363b26a5b90eeb
     description: MTP depth 4 sweep config boot metrics smoke and screen benchmark.
   - path: evidence/optimization/sweeps/prefill/prefill-16384.json
-    sha256: c5c0753c12421e4e629d94c252d740f270807b47fc4a7f9147c26c9db6301e11
+    sha256: edfa89334b1d515f5031215a83ca2dcdf8be98ddf27a9b339484de941fcce396
     description: Prefill batched tokens 16384 with long-context cells and telemetry.
   - path: evidence/optimization/sweeps/prefill/prefill-4096.json
-    sha256: 33dc82f6d00a247a61920420de43bbd4f2994a71bc9e78afa5be531d8a381f62
+    sha256: a631ac48cc4e9899c7448ef892f88d7b88a5cc678142a9541cba852ce1c8de4f
     description: Prefill batched tokens 4096 with long-context cells and telemetry.
   - path: evidence/optimization/sweeps/prefill/prefill-8192.json
-    sha256: dbf8bf3b6ace5970c6ae95bc075e295becff7a578152e57533a9e45d287d8f49
+    sha256: 93fbcb9f7dfad6ff0b2a179e2ebfec4d1fd3932fb094ebd8287a987a44349ab7
     description: Prefill batched tokens 8192 with long-context cells and telemetry.

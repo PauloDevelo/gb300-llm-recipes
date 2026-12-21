@@ -157,8 +157,9 @@ Long context (cold C1) and high concurrency (cold, reasoning-prose 32768):
 | reasoning-prose 32768 C32 | 201.51 | 40.717 | 0.0429 |
 | reasoning-prose 32768 C64 | 216.06 | 64.597 | 0.2820 |
 
-MTP acceptance in baseline: overall draft acceptance 0.47-0.71, accepted
-output tokens per verification step 2.42-3.13, per-position acceptance
+MTP acceptance in baseline: overall draft acceptance 0.41-0.71 (the 0.41
+low is summarize-qa 524288 C1), accepted output tokens per verification step
+2.24-3.13, per-position acceptance
 (e.g. code-json 1024 C1) `[0.798, 0.669, 0.578]`; summarize-qa/reasoning
 positions drop faster (`[0.70, 0.49, 0.33]` and `[0.68, 0.44, 0.30]`).
 Higher acceptance correlated with higher code-json throughput; this is a
@@ -246,6 +247,18 @@ not improve wall-clock throughput consistently. Capture configuration
 changes the boot-log KV token count meaning and is recorded per config.
 MTP-2 with 128 seqs / capture 512 remains the finalist going into Task 6.
 
+**MTP-dependent block size and evidence correction:** the engine attention
+block size (and KV LCM block size) is not fixed at 1984; it varied with MTP
+depth in boot logs: MTP-0/2 1920, MTP-1 1856, MTP-3 1984, MTP-4 2048;
+all graph/prefill/final MTP-2 configs reported 1920. Warm cache p50 values
+confirm the block size (32,640 = 17 x 1920; 31,552 = 17 x 1856; 31,744 =
+16 x 1984; 30,720 = 15 x 2048; 948,480 = 494 x 1920). The suite originally
+stamped the manifest default 1984 into reports; it now accepts
+`--block-size-tokens` from the boot log. Affected evidence files carry
+`post_run_correction` metadata with corrected block size and recomputed
+config hash; cache-eligibility booleans were unchanged because 1024 is below
+every observed block size and 32,768+ is above every observed block size.
+
 ## Concurrency, prefill, cold start (Task 6)
 
 Prefill/batched-token sweep on MTP-2 128/512 using a `prefill` suite
@@ -300,7 +313,8 @@ Finalist: MTP-2, 128 seqs, capture 512, batched tokens 8192, CPU offload 0,
   no unverified flags, CPU offload, or system settings were changed.
 - Baseline measured 3,729,745 KV tokens (3.56x at 1,048,576), 49.64 GiB
   available KV, 197.36 GiB weights/non-torch, 2.5 GiB peak activation,
-  6.95 GiB CUDA graph on a 256,703 MiB card. MTP-2 measured 3,826,285 tokens;
+  6.95 GiB CUDA graph on a 256,703 MiB card. The attention block is
+  MTP-dependent (1984 at baseline MTP-3; 1920 at MTP-2). MTP-2 measured 3,826,285 tokens;
   graph configurations measured 3.94-4.18M tokens with lower concurrency/
   capture. No compatible KV change exists to test; recorded as measured no-go.
 
@@ -311,15 +325,18 @@ Finalist: MTP-2, 128 seqs, capture 512, batched tokens 8192, CPU offload 0,
   regressions** against baseline. First baseline attempt was 6/7 due to the
   checker's ASCII-apostrophe bug, fixed and rerun.
 - Finalist lane `mistral5-opt-final` on `:30006`: 326 s warm boot, engine
-  init 146.12 s, KV 3,826,285 tokens, swap unchanged 3,880 MiB. Smoke
+  init 146.12 s, KV 3,826,285 tokens, attention block size 1920, swap
+  unchanged 3,880 MiB. Smoke
   10/10, quality gate 7/7 no regressions, needle 3/3 at 950k target
   (`A1B2C3D4`, `ZQ7XK4M2`, `Z9Y8X7W6`; 967,379 / 967,158 / 967,023 tokens;
   80.394 / 79.465 / 79.426 s; all within 0.05 depth tolerance). Lane left
   running and healthy with the finalist config.
 - Full matrix (`evidence/optimization/final/bench-full.json`, 11.4 MB,
-  config hash `8ab093c0...`): 84 concurrency cells covering three families x
-  five lengths x cold/warm, 1,932 measured + 966 warm-up requests, 3,164
-  telemetry samples (0 errors, RTX activity warning present). 13 measured
+  corrected config hash `4e697359...`): 84 concurrency cells covering three
+  families x five lengths x cold/warm, 1,932 measured + 966 warm-up requests,
+  3,164 telemetry samples (0 errors, RTX activity warning present). Cache
+  eligibility uses the actual 1920-token block size; evidence carries
+  `post_run_correction` from the original 1984 default. 13 measured
   responses were reasoning-only (recorded as `content_missing`).
   Peak full-matrix aggregate: code-json 1024 cold C64 **849.6 tok/s**;
   reasoning-prose 1024 cold C64 659.5 tok/s; summarize-qa 950k cold C1 TTFT

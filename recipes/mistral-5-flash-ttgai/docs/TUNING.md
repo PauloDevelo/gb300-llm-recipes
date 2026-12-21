@@ -6,7 +6,7 @@ The TTGAI baseline runs 100 percent on the GPU: MXFP4 routed experts, MXFP8 dens
 
 - Use fixed prompt and sampling manifests with input lengths 1k, 32k, 128k, 512k, and 950k, output lengths, and concurrency C1, C4, C8, C16, C32, and C64.
 - Record warm-up runs, repeated trials, medians, raw JSON, TTFT, and steady-state decode ITL/TPOT separately.
-- Report cache-cold and cache-warm automatic prefix caching runs. Put a unique nonce at the start of cold prompts. Remember that prompts shorter than the 1984-token attention block never hit the prefix cache.
+- Report cache-cold and cache-warm automatic prefix caching runs. Put a unique nonce at the start of cold prompts. Remember that prompts shorter than the 1984-token attention block never hit the prefix cache. Block size is MTP-dependent (1984-token at trial MTP-3; 1920 at MTP-2 finalist); the suite accepts the actual boot-log block with `--block-size-tokens`.
 - Cover code/JSON, summarization/Q&A, and reasoning/prose prompts at fixed sampling settings.
 - Record MTP per-draft acceptance, per-position acceptance, and accepted output tokens per verification step.
 - Run needle tests at approximately 10%, 50%, and 90% context depth with non-repeating filler.
@@ -51,7 +51,9 @@ finalist configuration are recorded in `OPTIMIZATION.md`. Summary:
 2. Profiling: torch-profiler traces at C1 1k, C1 32k, C8 1k; MoE and dense
    GEMM dominate kernel GPU time (61-78%), attention rises to 7.6% at 32k.
 3. MTP/graph sweep: MTP-2 with 128 seqs and capture 512 selected; depth 0
-   through 4 all booted healthy with KV >= 3.7M tokens.
+   through 4 all booted healthy with KV >= 3.7M tokens. MTP also changes the
+   attention block size (1856-2048 tokens; 1920 at the MTP-2 finalist), so
+   cache eligibility uses the per-run boot-log block size.
 4. KV cache/HBM: no compatible smaller KV dtype for MISTRAL_SPARSE_MQA;
    recorded as measured no-go, with no memory-flag or offload changes.
 5. FlashInfer tactics: no shape-specific tactic control found (only global

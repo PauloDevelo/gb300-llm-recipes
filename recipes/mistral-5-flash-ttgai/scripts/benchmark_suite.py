@@ -414,8 +414,13 @@ def run_suite(
     nonce: str | None = None,
     sampler: Callable | None = None,
     telemetry_interval: float = 1.0,
+    block_size_tokens: int | None = None,
 ) -> dict:
-    """Run one manifest profile and return raw trials, medians, and hashes."""
+    """Run one manifest profile and return raw trials, medians, and hashes.
+
+    ``block_size_tokens`` overrides the manifest default when the engine's
+    MTP-dependent attention block size is known from the boot log.
+    """
 
     if not isinstance(base, str) or not base or not isinstance(root, str) or not root:
         raise SuiteError("base and root endpoints must be non-empty strings")
@@ -444,7 +449,11 @@ def run_suite(
     else:
         base_nonce = nonce
     expanded = expand_profile(manifest, profile)
-    block_size = manifest["attention_block_size_tokens"]
+    if block_size_tokens is not None:
+        _positive_int(block_size_tokens, "block_size_tokens")
+        block_size = block_size_tokens
+    else:
+        block_size = manifest["attention_block_size_tokens"]
     sampling = manifest["sampling"]
 
     pairs = sorted(
@@ -592,6 +601,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile", default="screen")
     parser.add_argument("--timeout", type=float, default=3600)
     parser.add_argument("--nonce")
+    parser.add_argument(
+        "--block-size-tokens",
+        type=int,
+        help="Actual attention block size from the boot log (overrides manifest default)",
+    )
     parser.add_argument("--telemetry", action="store_true")
     parser.add_argument("--telemetry-interval", type=float, default=1.0)
     parser.add_argument("--out", type=Path)
@@ -619,6 +633,7 @@ def main(argv: list[str] | None = None) -> int:
             nonce=args.nonce,
             sampler=sampler,
             telemetry_interval=args.telemetry_interval,
+            block_size_tokens=args.block_size_tokens,
         )
     except (SuiteError, APIError, TelemetryError, ValueError, OSError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)

@@ -8,7 +8,7 @@ Do not apply the sibling Preview recipe's UVA offload patch (`0001-uva-offload-p
 
 ## Cached tokens are always zero
 
-The hybrid GDN layers force an attention block size of 1984 tokens (`Setting attention block size to 1984 tokens` in the boot log). Prefix-cache hits are counted in whole blocks, so prompts shorter than 1984 tokens report `prompt_tokens_details.cached_tokens: 0` even when prefix caching is enabled. A repeated prompt of roughly 3900 tokens reports `created_cache_tokens: 1984` on the first call and `cached_tokens: 1984` on the second. Confirm both streaming and non-streaming responses with `scripts/smoke.py`.
+The hybrid GDN layers set an MTP-dependent attention block size: 1984 tokens at the trial MTP-3 config (`Setting attention block size to 1984 tokens` in the boot log), 1920 at the MTP-2 finalist, and 1856-2048 across MTP depths 0-4. Prefix-cache hits are counted in whole blocks of the actual size, so prompts shorter than one block report `prompt_tokens_details.cached_tokens: 0` even when prefix caching is enabled. A repeated prompt of roughly 3900 tokens reports `created_cache_tokens: 1984` on the first call and `cached_tokens: 1984` on the second at MTP-3. Confirm both streaming and non-streaming responses with `scripts/smoke.py`, and pass the boot-log block size to `benchmark_suite.py` with `--block-size-tokens`.
 
 If `prompt_tokens_details` is missing entirely, verify `--enable-prompt-tokens-details` is in the container arguments and that `patches/0002-enable-prompt-tokens-details.patch` was applied to `cli_args.py`. Streaming requests need `stream_options: {"include_usage": true}` to receive usage in the final SSE chunk.
 
@@ -40,7 +40,7 @@ Both patch files and patched upstream files are LF-only. Preserve LF when creati
 
 ## Benchmark contamination and variance
 
-Repeated identical prompts can reuse prefix-cached KV blocks. Use a unique nonce at the start of cold prompts and a fixed prompt for warm runs. Remember that prompts under 1984 tokens never hit the block-granular prefix cache; report `cached_tokens` to prove the state. Single-trial values can also vary with clocks, thermals, and RTX activity on the shared 1600 W power budget.
+Repeated identical prompts can reuse prefix-cached KV blocks. Use a unique nonce at the start of cold prompts and a fixed prompt for warm runs. Remember that prompts under one MTP-dependent attention block never hit the block-granular prefix cache (1920 tokens at MTP-2; 1984 at MTP-3); report `cached_tokens` to prove the state. Single-trial values can also vary with clocks, thermals, and RTX activity on the shared 1600 W power budget.
 
 Short prompt token counts vary slightly with tokenizer content; the suite calibrates with a three-probe median within 5% instead of rejecting on a single probe. Streaming benchmark requests must set `stream_options.include_usage=true` or vLLM omits `usage`. With `reasoning_effort=low` and a small `max_tokens`, a response can spend the whole budget reasoning and return no content chunks; the harness records `content_missing=true` and `missing_content_requests` rather than crashing. `--per-request-spec-decode-metrics summary` requires speculative decoding enabled; use `SPEC_METRICS=none` when testing MTP depth 0.
 

@@ -14,7 +14,7 @@ Use the model name `mistral-5-flash` when filtering series. Cache-hit details ar
 
 ## Boot acceptance
 
-Run `scripts/boot_monitor.py` with the container name, port, and initial swap reading. It checks container state, OOMKilled, swap growth, health, and the exact `GPU KV cache size` log metric. The default target is 2.5M tokens and the rollback floor is 1.5M. The 1984-token attention block size and KV LCM block size are reported separately in the boot log; record them with the KV metric.
+Run `scripts/boot_monitor.py` with the container name, port, and initial swap reading. It checks container state, OOMKilled, swap growth, health, and the exact `GPU KV cache size` log metric. The default target is 2.5M tokens and the rollback floor is 1.5M. The attention block size is MTP-dependent (1984-token block at trial MTP-3; 1920 at MTP-2 finalist) and is reported with the KV LCM block size and `GPU KV cache size` log metric. Record them together with the KV metric.
 
 ## Benchmark telemetry
 

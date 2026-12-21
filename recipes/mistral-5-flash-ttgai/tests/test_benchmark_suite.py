@@ -220,6 +220,30 @@ class BenchmarkSuiteTests(unittest.TestCase):
                     timeout=5,
                 )
 
+    def test_block_size_override_controls_cache_eligibility(self):
+        suite = self.suite_module()
+        import tempfile
+        with running_server(SuiteHandler) as (base, server):
+            server.lock = threading.Lock()
+            server.payloads = []
+            server.seen = {}
+            with tempfile.TemporaryDirectory() as tmp:
+                path, manifest = self.write_manifest(tmp, [self.cell()])
+                report = suite.run_suite(
+                    base + "/v1",
+                    base,
+                    "test-model",
+                    manifest,
+                    "test",
+                    manifest_path=path,
+                    timeout=5,
+                    nonce="seed",
+                    block_size_tokens=200,
+                )
+            self.assertEqual(report["config"]["attention_block_size_tokens"], 200)
+            self.assertEqual(report["cells"][0]["block_size_tokens"], 200)
+            self.assertFalse(report["cells"][0]["cache_eligible"])
+
     def test_cache_cold_uses_unique_nonces(self):
         suite = self.suite_module()
         with running_server(SuiteHandler) as (base, server):

@@ -73,14 +73,16 @@ mkdir -p "$MODEL" "$CACHE_DIR"
 
    `benchmark_suite.py` uses the fixed manifest `workloads/suite.json`
    (`screen`, `core`, and `full` profiles), per-family calibrated prompts,
-   cold/warm prefix-cache assertions around the 1984-token block, MTP
-   per-position acceptance fields, and 1 Hz telemetry. `quality_gate.py`
+   cold/warm prefix-cache assertions around the MTP-dependent attention block
+   passed with `--block-size-tokens` from the boot log (1984 tokens at trial
+   MTP-3, 1920 at the MTP-2 finalist), MTP per-position acceptance fields, and
+   streaming usage and 1 Hz telemetry checks. `quality_gate.py`
    runs fixed temperature-zero checks and can compare against a saved
    baseline report with `--baseline`.
 
 The baseline uses maximum model length 1048576, 128 sequences, 8192 batched tokens, no CPU offload, MTP-3, compilation max CUDA graph capture size 512, and `--enable-prompt-tokens-details`. The default acceptance target is 2.5M KV tokens with a 1.5M rollback floor. Ask before stopping an existing lane or using `scripts/rollback.sh`.
 
-**Cache-hit details:** OpenAI responses carry `usage.prompt_tokens_details.cached_tokens` and `created_cache_tokens`. The hybrid GDN layers force an attention block size of 1984 tokens, so prompts shorter than one block cannot hit the prefix cache and report `cached_tokens: 0`. Smoke checks use a ~3900-token repeated prompt to exercise both streaming and non-streaming cache hits.
+**Cache-hit details:** OpenAI responses carry `usage.prompt_tokens_details.cached_tokens` and `created_cache_tokens`. The hybrid GDN layers set an MTP-dependent attention block size (1920 tokens at the MTP-2 finalist; 1984 at trial MTP-3; 1856-2048 across MTP depths 0-4), so prompts shorter than one block cannot hit the prefix cache and report `cached_tokens: 0`. Smoke checks use a ~3900-token repeated prompt to exercise both streaming and non-streaming cache hits.
 
 ## Results and tuning
 

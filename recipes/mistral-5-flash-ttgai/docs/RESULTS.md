@@ -85,8 +85,9 @@ All 125 requests in the probe succeeded with zero errors, and `cached_tokens` wa
 **Optimization follow-up (2026-12-21):** an overnight program ran the
 `TUNING.md` roadmap and is recorded in [`OPTIMIZATION.md`](OPTIMIZATION.md)
 with sanitized evidence under `../evidence/optimization/`. Baseline core
-measurements at MTP-3 confirmed 3,729,745 KV tokens; the MTP-2 finalist
-(128 seqs, capture 512, 8192 batched tokens) measured 3,826,285 KV tokens,
+measurements at MTP-3 confirmed 3,729,745 KV tokens and the 1984-token
+attention block; the MTP-2 finalist (128 seqs, capture 512, 8192 batched
+tokens) measured 3,826,285 KV tokens, a 1920-token attention block,
 smoke 10/10, quality gate 7/7 with no baseline regressions, needle 3/3 at
 950k target, and an 84-cell full matrix with 3,164 telemetry samples.
 Throughput versus baseline was roughly flat overall (median common-cell
