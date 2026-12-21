@@ -47,7 +47,9 @@ Overnight unattended execution of the roadmap in `docs/TUNING.md`, started
   validation is starting (lane stays running).
 - `Task 7` / `Task 8`: source audits complete; no shape-specific tactic
   control and no compatible smaller KV dtype (both recorded as no-go).
-- `Task 9`: final smoke/quality/needle/full-matrix in progress.
+- `Task 9`: quality gate, final needle, smoke, and full matrix complete;
+  finalist `mistral5-opt-final` is healthy on `:30006` and left running.
+  Gateway and autostart unchanged; cutover recommendation below.
 
 ## Host profile (sanitized)
 
@@ -304,11 +306,48 @@ Finalist: MTP-2, 128 seqs, capture 512, batched tokens 8192, CPU offload 0,
 
 ## Quality gate, final matrix, decision (Task 9)
 
-- Quality gate added: `scripts/quality_gate.py` (7 deterministic
-  temperature-0 cases: JSON schema, factual year, arithmetic, multi-step
-  reasoning, exact format, refusal safety, tool-call schema).
+- Quality gate (`scripts/quality_gate.py`, 7 deterministic temperature-0
+  cases at reasoning high): baseline 7/7; finalist 7/7 with **zero
+  regressions** against baseline. First baseline attempt was 6/7 due to the
+  checker's ASCII-apostrophe bug, fixed and rerun.
+- Finalist lane `mistral5-opt-final` on `:30006`: 326 s warm boot, engine
+  init 146.12 s, KV 3,826,285 tokens, swap unchanged 3,880 MiB. Smoke
+  10/10, quality gate 7/7 no regressions, needle 3/3 at 950k target
+  (`A1B2C3D4`, `ZQ7XK4M2`, `Z9Y8X7W6`; 967,379 / 967,158 / 967,023 tokens;
+  80.394 / 79.465 / 79.426 s; all within 0.05 depth tolerance). Lane left
+  running and healthy with the finalist config.
+- Full matrix (`evidence/optimization/final/bench-full.json`, 11.4 MB,
+  config hash `8ab093c0...`): 84 concurrency cells covering three families x
+  five lengths x cold/warm, 1,932 measured + 966 warm-up requests, 3,164
+  telemetry samples (0 errors, RTX activity warning present). 13 measured
+  responses were reasoning-only (recorded as `content_missing`).
+  Peak full-matrix aggregate: code-json 1024 cold C64 **849.6 tok/s**;
+  reasoning-prose 1024 cold C64 659.5 tok/s; summarize-qa 950k cold C1 TTFT
+  **76.56 s**; summarize-qa 950k warm C1 cached p50 948,480 tokens, TTFT
+  2.14 s, 83.0 tok/s. GB300 telemetry: power 212-1310 W (median 749 W),
+  SM clock median 2070 MHz, memory clock 3996 MHz, temperature 39-69 C.
+- Baseline vs finalist comparison on the 40 common cells: median aggregate
+  throughput ratio 0.99 (range 0.14-1.18; the 0.14 outlier is a long
+  completion-token-length artefact at 950k), median TTFT ratio 0.985. Warm
+  32768 cells improved up to +18% (summarize-qa C4, reasoning-prose C4);
+  cold code-json 1024 was slightly slower (ratio 0.89-0.96). MTP-2 is a
+  modest, defensible finalist (screen C1 +4.9% vs MTP-3, +97k KV tokens),
+  but gains overlap run-to-run variance. No broad speedup breakthrough was
+  found; remaining headroom is global FlashInfer autotune/rebuild and
+  independent quality evaluation.
 
-Pending runs and final decision.
+### Cutover recommendation
+
+Gateway/LiteLLM and autostart remain **unchanged**; DeepSeek/Flare stays the
+production path and is stopped-but-intact rollback. The finalist lane is
+available for direct testing on port 30006 (model `mistral-5-flash`) with
+`MTP-2, max_num_seqs=128, max_cudagraph_capture_size=512,
+max_num_batched_tokens=8192, cpu_offload_gb=0, per-request spec metrics
+summary`. Cutover requires a separate approval because throughput is roughly
+flat versus the MTP-3 baseline and the model remains experimental/slower at
+concurrency than Flare. If approved, update LiteLLM `mistral-5-flash` /
+`gb300-auto` routing, autostart mapping, and `llm-gateway.md` in one change;
+do not point marketplace listings at it before licence review.
 
 ## Result submission checklist
 

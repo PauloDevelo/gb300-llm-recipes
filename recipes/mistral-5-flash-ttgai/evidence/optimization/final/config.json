@@ -1,0 +1,14 @@
+{
+  "name": "mistral5-opt-final",
+  "mtp": 1,
+  "mtp_tokens": 2,
+  "max_num_seqs": 128,
+  "max_cudagraph_capture_size": 512,
+  "max_num_batched_tokens": 8192,
+  "cpu_offload_gb": 0,
+  "spec_metrics": "summary",
+  "boot_seconds": 326,
+  "swap_before_mib": 3880,
+  "swap_after_mib": 3880,
+  "container_state": "running|false"
+}

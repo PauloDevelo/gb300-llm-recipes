@@ -67,7 +67,16 @@ mkdir -p "$MODEL" "$CACHE_DIR"
    python recipes/mistral-5-flash-ttgai/scripts/smoke.py
    python recipes/mistral-5-flash-ttgai/scripts/needle.py
    python recipes/mistral-5-flash-ttgai/scripts/benchmark.py --cache-mode both --telemetry --out /path/to/benchmark.json
+   python recipes/mistral-5-flash-ttgai/scripts/benchmark_suite.py --profile core --telemetry --out /path/to/suite.json
+   python recipes/mistral-5-flash-ttgai/scripts/quality_gate.py --out /path/to/quality-gate.json
    ```
+
+   `benchmark_suite.py` uses the fixed manifest `workloads/suite.json`
+   (`screen`, `core`, and `full` profiles), per-family calibrated prompts,
+   cold/warm prefix-cache assertions around the 1984-token block, MTP
+   per-position acceptance fields, and 1 Hz telemetry. `quality_gate.py`
+   runs fixed temperature-zero checks and can compare against a saved
+   baseline report with `--baseline`.
 
 The baseline uses maximum model length 1048576, 128 sequences, 8192 batched tokens, no CPU offload, MTP-3, compilation max CUDA graph capture size 512, and `--enable-prompt-tokens-details`. The default acceptance target is 2.5M KV tokens with a 1.5M rollback floor. Ask before stopping an existing lane or using `scripts/rollback.sh`.
 
@@ -75,4 +84,4 @@ The baseline uses maximum model length 1048576, 128 sequences, 8192 batched toke
 
 ## Results and tuning
 
-See `docs/RESULTS.md` for the trial measurements and evidence limitations, `docs/TUNING.md` for the reviewed optimization roadmap, `docs/TROUBLESHOOTING.md` for known failure modes, and `docs/MONITORING.md` for metrics and evidence collection.
+See `docs/RESULTS.md` for the trial measurements and evidence limitations, `docs/OPTIMIZATION.md` for the overnight optimization program, finalist configuration, measured sweeps, and remaining limitations, `docs/TUNING.md` for the reviewed optimization roadmap, `docs/TROUBLESHOOTING.md` for known failure modes, and `docs/MONITORING.md` for metrics and evidence collection.

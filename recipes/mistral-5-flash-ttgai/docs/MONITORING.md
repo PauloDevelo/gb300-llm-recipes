@@ -18,7 +18,7 @@ Run `scripts/boot_monitor.py` with the container name, port, and initial swap re
 
 ## Benchmark telemetry
 
-Add `--telemetry --out <report.json>` to `scripts/benchmark.py`. The recorder samples at 1 Hz by default and records GPU clocks, memory, utilization, power draw and limit, temperatures, and throttle reasons for every visible GPU. It does not collect GPU UUIDs. Empty inventories, duplicate indices, missing fields, and non-finite metrics fail the benchmark.
+Add `--telemetry --out <report.json>` to `scripts/benchmark.py` or `scripts/benchmark_suite.py`. The recorder samples at 1 Hz by default and records GPU clocks, memory, utilization, power draw and limit, temperatures, and throttle reasons for every visible GPU. It does not collect GPU UUIDs. Empty inventories, duplicate indices, missing fields, and non-finite metrics fail the benchmark; the optional `temperature.memory` sensor is recorded as `null` when a GPU reports `N/A` (for example the RTX PRO 2000).
 
 The DGX Station has a shared 1600 W system budget. Dynamic power sloshing can prioritize an installed RTX card. Review RTX utilization and power before comparing trials, and record any warning emitted by the harness. The current harness does not collect power-sloshing mode or cap state. Record those values manually with a validated host-specific method before making power-state comparisons. Do not infer them from utilization alone.
 

@@ -1,0 +1,39 @@
+{
+  "engine": {
+    "version": "v0.1.dev1+g16916ca8d",
+    "dtype": "torch.bfloat16",
+    "max_model_len": 1048576,
+    "quantization": "mistral_modelopt_mxfp8_mxfp4_mxfp8_routed_experts",
+    "tensor_parallel_size": 1,
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "max_num_seqs": 128,
+    "max_num_batched_tokens": 8192,
+    "max_cudagraph_capture_size": 512,
+    "speculative_config": {
+      "method": "mtp",
+      "num_spec_tokens": 2
+    },
+    "attention_block_size_tokens": 1920
+  },
+  "memory": {
+    "weights_non_torch_gib": 197.34,
+    "peak_activation_gib": 2.52,
+    "cudagraph_gib": 6.42,
+    "available_kv_gib": 49.65,
+    "kv_cache_tokens": 3826285,
+    "max_concurrency_at_max_len": 3.65,
+    "max_concurrency_context_tokens": 1048576,
+    "memory_after_warmup_free_gib": 42.18,
+    "kv_committed_after_warmup_gib": 0.03,
+    "transient_activation_reserve_gib": 8.58,
+    "extended_kv_blocks": 2069,
+    "extended_kv_gib": 31.74,
+    "init_engine_seconds": 146.12,
+    "gpu_startup_free_gib": 246.05,
+    "gpu_total_gib": 249.5,
+    "kv_lcm_block_size": 1920,
+    "draft_metadata_fallback_backends": "MISTRAL_SPARSE_MQA"
+  }
+}

@@ -82,4 +82,17 @@ All 125 requests in the probe succeeded with zero errors, and `cached_tokens` wa
 | Publisher quality claims (PPL/KL/top-1) | Publisher model card only | Author-reported, not reproduced |
 | Official single-B300 support | Base model card requires 2xB300 | Contradicted. This recipe is experimental only |
 
+**Optimization follow-up (2026-12-21):** an overnight program ran the
+`TUNING.md` roadmap and is recorded in [`OPTIMIZATION.md`](OPTIMIZATION.md)
+with sanitized evidence under `../evidence/optimization/`. Baseline core
+measurements at MTP-3 confirmed 3,729,745 KV tokens; the MTP-2 finalist
+(128 seqs, capture 512, 8192 batched tokens) measured 3,826,285 KV tokens,
+smoke 10/10, quality gate 7/7 with no baseline regressions, needle 3/3 at
+950k target, and an 84-cell full matrix with 3,164 telemetry samples.
+Throughput versus baseline was roughly flat overall (median common-cell
+throughput ratio 0.99, TTFT 0.985) with warm 32k gains up to +18%; no broad
+speedup was found. No gateway, autostart, or host-setting change was made;
+Flare remains stopped and intact as rollback and the finalist lane is
+running for direct testing.
+
 No section claims that every configuration is healthy. Public evidence files are hashed in `recipe.yaml`. Raw logs are not published, and private values are redacted.

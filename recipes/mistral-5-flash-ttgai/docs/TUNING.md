@@ -40,6 +40,26 @@ The trial log shows FlashInfer CuTe-DSL W4A8 default tactics for the pruned and 
 - Revisit the `enable_prompt_tokens_details` path only with smoke coverage for both streaming and non-streaming usage details.
 - Keep any further quantization or expert pruning gated on independent accuracy evaluation.
 
+## Execution status (2026-12-21)
+
+Overnight unattended execution results, evidence, limitations, and the
+finalist configuration are recorded in `OPTIMIZATION.md`. Summary:
+
+1. Benchmark harness: manifest-driven `scripts/benchmark_suite.py` with
+   `workloads/suite.json` (`screen`, `core`, `full`), three-probe token
+   calibration, cold/warm cache assertions, telemetry, and MTP metrics.
+2. Profiling: torch-profiler traces at C1 1k, C1 32k, C8 1k; MoE and dense
+   GEMM dominate kernel GPU time (61-78%), attention rises to 7.6% at 32k.
+3. MTP/graph sweep: MTP-2 with 128 seqs and capture 512 selected; depth 0
+   through 4 all booted healthy with KV >= 3.7M tokens.
+4. KV cache/HBM: no compatible smaller KV dtype for MISTRAL_SPARSE_MQA;
+   recorded as measured no-go, with no memory-flag or offload changes.
+5. FlashInfer tactics: no shape-specific tactic control found (only global
+   autotune or checked-in tables; only N=1792 has a table); no source or
+   dependency change made.
+6. Prefill/cold start: 8192 batched tokens beat 4096 and 16384; warm boot
+   326 s vs fresh cache 811 s, same KV pool and unchanged swap.
+
 ## Result submission requirements
 
 Include the recipe revision, complete configuration diff, driver and coherency profile, workload metadata, raw trials, medians, telemetry, and accuracy results. Mark hypotheses as hypotheses. Do not publish estimated bandwidth or memory savings as measurements.

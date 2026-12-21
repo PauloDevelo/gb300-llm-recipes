@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "models",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "mistral-5-flash"
+        ],
+        "max_model_len": 1048576,
+        "context_length": null
+      }
+    },
+    {
+      "name": "chat-nonstream",
+      "ok": true,
+      "detail": {
+        "text": "PONG",
+        "elapsed_s": 2.929290222004056,
+        "usage": {
+          "prompt_tokens": 21,
+          "total_tokens": 38,
+          "completion_tokens": 17,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 12
+          }
+        },
+        "reasoning": true
+      }
+    },
+    {
+      "name": "chat-stream",
+      "ok": true,
+      "detail": {
+        "chunks": 10,
+        "done": true,
+        "content": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "elapsed_s": 0.49175484105944633,
+        "first": "{\"id\":\"chatcmpl-9481b807a3e3c51c\",\"object\":\"chat.completion.chunk\",\"created\":1797857859,\"model\":\"mistral-5-flash\",\"choic"
+      }
+    },
+    {
+      "name": "cache-hit-nonstream",
+      "ok": true,
+      "detail": {
+        "first": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 3840,
+          "prompt_tokens": 3957
+        },
+        "second": {
+          "cached_tokens": 3840,
+          "created_cache_tokens": 0,
+          "prompt_tokens": 3957
+        },
+        "elapsed_s": 0.366845736047253
+      }
+    },
+    {
+      "name": "cache-hit-stream",
+      "ok": true,
+      "detail": {
+        "cached_tokens": 3840,
+        "created_cache_tokens": 0,
+        "prompt_tokens": 3957,
+        "stream_usage_present": true,
+        "chunks": 8,
+        "elapsed_s": 0.4095877530053258
+      }
+    },
+    {
+      "name": "reasoning-high",
+      "ok": true,
+      "detail": {
+        "elapsed_s": 1.3195244690869004,
+        "text": "17 \u00d7 23 = 17 \u00d7 (20 + 3)  \n= (17 \u00d7 20) + (17 \u00d7 3)  \n= 340 + 51  \n= 391\n\n**Answer: 391**",
+        "reasoning_len": 402,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 205,
+          "completion_tokens": 177,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 127
+          }
+        }
+      }
+    },
+    {
+      "name": "reasoning-max",
+      "ok": true,
+      "detail": {
+        "elapsed_s": 1.4604715739842504,
+        "text": "Break 23 into 20 + 3:\n\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391\n\n**Answer: 391**",
+        "reasoning_len": 583,
+        "usage": {
+          "prompt_tokens": 28,
+          "total_tokens": 245,
+          "completion_tokens": 217,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 172
+          }
+        }
+      }
+    },
+    {
+      "name": "tool-call",
+      "ok": true,
+      "detail": {
+        "finish": "tool_calls",
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}",
+        "elapsed_s": 0.5813598840031773
+      }
+    },
+    {
+      "name": "vision",
+      "ok": true,
+      "detail": {
+        "attempts": [
+          {
+            "text": "white",
+            "elapsed_s": 1.103289376012981,
+            "status": 200
+          },
+          {
+            "text": "blue",
+            "elapsed_s": 0.6287682601250708,
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "model": "mistral-5-flash"
+}

@@ -42,6 +42,8 @@ Both patch files and patched upstream files are LF-only. Preserve LF when creati
 
 Repeated identical prompts can reuse prefix-cached KV blocks. Use a unique nonce at the start of cold prompts and a fixed prompt for warm runs. Remember that prompts under 1984 tokens never hit the block-granular prefix cache; report `cached_tokens` to prove the state. Single-trial values can also vary with clocks, thermals, and RTX activity on the shared 1600 W power budget.
 
+Short prompt token counts vary slightly with tokenizer content; the suite calibrates with a three-probe median within 5% instead of rejecting on a single probe. Streaming benchmark requests must set `stream_options.include_usage=true` or vLLM omits `usage`. With `reasoning_effort=low` and a small `max_tokens`, a response can spend the whole budget reasoning and return no content chunks; the harness records `content_missing=true` and `missing_content_requests` rather than crashing. `--per-request-spec-decode-metrics summary` requires speculative decoding enabled; use `SPEC_METRICS=none` when testing MTP depth 0.
+
 ## Interrupted downloads
 
 Run the dry-run again and confirm the planned count is 61 before retrying. If a download was killed or failed mid-run, inspect the HF cache for orphaned downloader locks. Confirm that no download is active before asking to remove stale locks. Do not delete cache directories or locks automatically.
