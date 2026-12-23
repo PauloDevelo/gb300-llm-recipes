@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "checks": {
+    "warm_snapshot": {
+      "tokens": 25871,
+      "status": 200,
+      "elapsed_s": 0.82,
+      "content": "OK",
+      "usage": {
+        "prompt_tokens": 25886,
+        "completion_tokens": 10,
+        "total_tokens": 25896,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        }
+      },
+      "finish_reason": "stop",
+      "ok": true
+    },
+    "sequential_300k_after_snapshot": {
+      "tokens": 305069,
+      "status": 200,
+      "elapsed_s": 10.036,
+      "content": "PATCH300K",
+      "usage": {
+        "prompt_tokens": 305084,
+        "completion_tokens": 29,
+        "total_tokens": 305113,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "finish_reason": "stop",
+      "ok": true
+    },
+    "cache_reset_before_concurrent": {
+      "status": 200,
+      "ok": true
+    },
+    "concurrent_300k": {
+      "ok": true,
+      "concurrency": 4,
+      "results": {
+        "CONC0OK": {
+          "status": 200,
+          "elapsed_s": 37.11,
+          "content": "CONC0OK",
+          "usage": {
+            "prompt_tokens": 300245,
+            "completion_tokens": 61,
+            "total_tokens": 300306,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 55
+            }
+          },
+          "finish_reason": "stop",
+          "tokens": 300230,
+          "code": "CONC0OK",
+          "ok": true
+        },
+        "CONC1OK": {
+          "status": 200,
+          "elapsed_s": 39.016,
+          "content": "CONC1OK",
+          "usage": {
+            "prompt_tokens": 305463,
+            "completion_tokens": 26,
+            "total_tokens": 305489,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 20
+            }
+          },
+          "finish_reason": "stop",
+          "tokens": 305448,
+          "code": "CONC1OK",
+          "ok": true
+        },
+        "CONC2OK": {
+          "status": 200,
+          "elapsed_s": 39.701,
+          "content": "CONC2OK",
+          "usage": {
+            "prompt_tokens": 304631,
+            "completion_tokens": 31,
+            "total_tokens": 304662,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 25
+            }
+          },
+          "finish_reason": "stop",
+          "tokens": 304616,
+          "code": "CONC2OK",
+          "ok": true
+        },
+        "CONC3OK": {
+          "status": 200,
+          "elapsed_s": 39.437,
+          "content": "CONC3OK",
+          "usage": {
+            "prompt_tokens": 305736,
+            "completion_tokens": 31,
+            "total_tokens": 305767,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 25
+            }
+          },
+          "finish_reason": "stop",
+          "tokens": 305721,
+          "code": "CONC3OK",
+          "ok": true
+        }
+      }
+    }
+  }
+}

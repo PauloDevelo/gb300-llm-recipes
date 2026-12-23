@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "models",
+      "ok": true,
+      "detail": {
+        "ids": [
+          "mistral-5-flash"
+        ],
+        "max_model_len": 1048576,
+        "context_length": null
+      }
+    },
+    {
+      "name": "chat-nonstream",
+      "ok": true,
+      "detail": {
+        "text": "PONG",
+        "elapsed_s": 0.07602477306500077,
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 18,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 14
+          }
+        },
+        "reasoning": true
+      }
+    },
+    {
+      "name": "chat-stream",
+      "ok": true,
+      "detail": {
+        "chunks": 28,
+        "done": true,
+        "content": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "elapsed_s": 0.09308794606477022,
+        "first": "{\"id\":\"chatcmpl-839dc1ec1499ddd7-2\",\"object\":\"chat.completion.chunk\",\"created\":1798009593,\"model\":\"mistral-5-flash\",\"cho"
+      }
+    },
+    {
+      "name": "cache-hit-nonstream",
+      "ok": true,
+      "detail": {
+        "first": {
+          "cached_tokens": 0,
+          "created_cache_tokens": null,
+          "prompt_tokens": 3956
+        },
+        "second": {
+          "cached_tokens": 3956,
+          "created_cache_tokens": null,
+          "prompt_tokens": 3956
+        },
+        "elapsed_s": 0.046040548011660576
+      }
+    },
+    {
+      "name": "cache-hit-stream",
+      "ok": true,
+      "detail": {
+        "cached_tokens": 3956,
+        "created_cache_tokens": null,
+        "prompt_tokens": 3956,
+        "stream_usage_present": true,
+        "chunks": 15,
+        "elapsed_s": 0.0455804830417037
+      }
+    },
+    {
+      "name": "reasoning-high",
+      "ok": true,
+      "detail": {
+        "elapsed_s": 0.5146008289884776,
+        "text": "Break 23 into \\(20 + 3\\):\n\n\\[\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times 3) = 340 + 51 = 391\n\\]\n\n**Answer: 391**",
+        "reasoning_len": 374,
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 195,
+          "total_tokens": 223,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 130
+          }
+        }
+      }
+    },
+    {
+      "name": "reasoning-max",
+      "ok": true,
+      "detail": {
+        "elapsed_s": 0.5809205900877714,
+        "text": "Break 23 into 20 + 3:\n\n\\[\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times 3) = 340 + 51 = 391\n\\]\n\n**Answer: 391**",
+        "reasoning_len": 483,
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 221,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 157
+          }
+        }
+      }
+    },
+    {
+      "name": "tool-call",
+      "ok": true,
+      "detail": {
+        "finish": "tool_calls",
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}",
+        "elapsed_s": 0.13307126495055854
+      }
+    },
+    {
+      "name": "vision",
+      "ok": true,
+      "detail": {
+        "attempts": [
+          {
+            "text": "blue",
+            "elapsed_s": 0.10745300189591944,
+            "status": 200
+          }
+        ]
+      }
+    }
+  ],
+  "model": "mistral-5-flash"
+}

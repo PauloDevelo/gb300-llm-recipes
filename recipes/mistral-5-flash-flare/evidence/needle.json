@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "target_tokens": 950000,
+  "results": [
+    {
+      "depth": 0.1,
+      "code": "A1B2C3D4",
+      "position": 1840,
+      "prefix_tokens": 96070,
+      "token_depth": 0.09912564720060588,
+      "ok": true,
+      "elapsed_s": 43.166,
+      "prompt_tokens": 969174,
+      "prompt_tokens_usage": 969209,
+      "completion_tokens": 80,
+      "content": "A1B2C3D4",
+      "reasoning_len": 236,
+      "question": "\n\nQuestion: What is the hidden code at depth 0.1? Reply with the code only.",
+      "prompt_sha256": "6eb128b3c2305f2bfb2f5629f3df7c1dd5b60de3ebf9de5663da7c9a09e614e0"
+    },
+    {
+      "depth": 0.5,
+      "code": "ZQ7XK4M2",
+      "position": 9202,
+      "prefix_tokens": 483646,
+      "token_depth": 0.4994707311758443,
+      "ok": true,
+      "elapsed_s": 58.034,
+      "prompt_tokens": 968317,
+      "prompt_tokens_usage": 968352,
+      "completion_tokens": 35,
+      "content": "ZQ7XK4M2",
+      "reasoning_len": 88,
+      "question": "\n\nQuestion: What is the hidden code at depth 0.5? Reply with the code only.",
+      "prompt_sha256": "5bc15336d7edd39c0422c8f6cb26819a33c6150f8533fe3d087a2cdebbe9cbf5"
+    },
+    {
+      "depth": 0.9,
+      "code": "Z9Y8X7W6",
+      "position": 16564,
+      "prefix_tokens": 870941,
+      "token_depth": 0.8997426623649649,
+      "ok": true,
+      "elapsed_s": 79.591,
+      "prompt_tokens": 967989,
+      "prompt_tokens_usage": 968024,
+      "completion_tokens": 62,
+      "content": "Z9Y8X7W6",
+      "reasoning_len": 196,
+      "question": "\n\nQuestion: What is the hidden code at depth 0.9? Reply with the code only.",
+      "prompt_sha256": "e2e848b600a89af8daa437147c9d6647c1adaf1e89ea602b3028028ab35152f5"
+    }
+  ],
+  "model": "mistral-5-flash"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "recipe": "mistral-5-flash-flare",
+  "runtime": {
+    "repository": "NVIDIA/hyperflare-inference",
+    "branch": "main",
+    "commit": "22853e7540442a10958619f8ce3394e18d464ea2",
+    "toolchain": {
+      "rust": "1.94.1"
+    },
+    "build": {
+      "command": "cargo build --locked --release --manifest-path flare-cli/Cargo.toml --bin flare",
+      "binary": "/usr/bin/flare"
+    }
+  },
+  "base_image": {
+    "repository": "ubuntu",
+    "tag": "24.04",
+    "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5"
+  },
+  "dockerfile": {
+    "path": "Dockerfile",
+    "sha256": "f0393433111ed48f2c4d082f76c5475e71947d48d07705983e1c4e7a0bd75e99"
+  },
+  "local_runtime_image": {
+    "image": "localhost/flare-runtime:git22853e75-arm64",
+    "id": "sha256:be9b4aad8220927574624da5e8a564ac4105cffcae31b349e914999fa4393a0f"
+  },
+  "core": {
+    "repository": "local-inference-lab/NemoChonk-Flash-422B-A24B-Preview",
+    "ref": "gb300",
+    "revision": "041c8f11be97f3af4bd101c12e0ed23779aa766f",
+    "core_id": "74dd2c84e2dff3ff606d01b00ecce76d6c35513d23b38e2430a1b063bf58c59d",
+    "publisher_namespace": "local-inference-lab",
+    "publisher_fingerprint": "937c0143f6856d3ee8ad164f62e3d804bd825d7a8750d0accb9a5849f703a8c1",
+    "files": 66,
+    "package_bytes": 236443388711
+  }
+}

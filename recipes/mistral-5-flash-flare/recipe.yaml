@@ -1,0 +1,145 @@
+schema_version: 1
+id: mistral-5-flash-flare
+title: Mistral 5 Flash with community-patched NVIDIA Flare on one DGX Station GB300
+status: experimental
+notes: >-
+  This recipe documents two related Flare cores derived from the unmodified
+  mistralai/NemoChonk-Flash-422B-A24B-Preview weights
+  (418b84aa0a1f4c912fe220f544f515a44b259389). The published signed gb300 core
+  from local-inference-lab/NemoChonk-Flash-422B-A24B-Preview at revision
+  041c8f11be97f3af4bd101c12e0ed23779aa766f (core ID
+  74dd2c84e2dff3ff606d01b00ecce76d6c35513d23b38e2430a1b063bf58c59d, publisher
+  local-inference-lab, fingerprint
+  937c0143f6856d3ee8ad164f62e3d804bd825d7a8750d0accb9a5849f703a8c1) fails
+  long-context validation after a prompt snapshot with NVRM Xid 31. The
+  validated serving path uses a locally rebuilt development-signed patched
+  core: core ID
+  d525620a0e1431da32127a5234654ffce2279a620d763d7a57545e59f0d9d3d9,
+  publisher namespace local-development, fingerprint
+  41623fae1559b1fbfc05fa9f28f6894f23a83dcf90cb91e292ef5e647a0badad, rebuilt
+  from the original base checkpoint with upstream recipe commit
+  278bf9468d834b2e1e40c4534d56559966231bf1 plus the public PR #540
+  runtime-only diff. It is not an official signed release, is not hosted on
+  Hugging Face, and must be rebuilt and signed locally. The runtime is NVIDIA
+  Flare from source commit 22853e7540442a10958619f8ce3394e18d464ea2
+  (post-v0.7.8), which fixes MappedHost graph-copy registration for the 5.91
+  GiB mapped host vision weights; the v0.7.6-1 package fails before startup
+  with cuGraphAddMemcpyNode CUDA_ERROR_INVALID_VALUE. On a clean GB300 host the
+  patched core measures a 28.13 GiB cache budget, 47,972 KV pages (3,070,208
+  tokens), and 352 shared snapshot slots with --memory-limit=-2G. The base
+  model card still lists 2xB300 hardware, so this single-GB300 recipe is
+  experimental and not an official Mistral or Local Inference Lab support
+  statement. The core manifest and download script describe the published
+  official package for reproduction of the failed baseline; the patched core
+  identity is recorded in evidence/patched-core.json.
+model:
+  id: local-inference-lab/NemoChonk-Flash-422B-A24B-Preview
+  revision: 041c8f11be97f3af4bd101c12e0ed23779aa766f
+  license: mistral-5-ecosystem-open-weight-license
+  files: 66
+engine:
+  type: flare
+  repository: NVIDIA/hyperflare-inference
+  commit: 22853e7540442a10958619f8ce3394e18d464ea2
+  image: localhost/flare-runtime:git22853e75-arm64
+  base_image_digest: sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5
+  local_image_digest: sha256:be9b4aad8220927574624da5e8a564ac4105cffcae31b349e914999fa4393a0f
+hardware:
+  platform: dgx-station-gb300
+  coherency_profiles:
+    - id: pre-r610-full-coherent
+      driver: 595.99.02
+      parameter: ""
+      status: tested
+      notes: >-
+        Pre-R610 full coherent mode with 64 KiB pages and HBM included in host
+        MemTotal. The recorded trial host reported 256,703 MiB HBM.
+    - id: cdmm
+      driver: ">=610"
+      parameter: driver
+      status: unvalidated
+      notes: >-
+        Current NVIDIA-recommended coherent driver-based memory management.
+        No compatibility or performance claim is made until tested.
+launch:
+  defaults:
+    gpus: 0
+    host: 0.0.0.0
+    port: 30006
+    served_model_name: mistral-5-flash
+    max_concurrency: 64
+    mtp_draft_tokens: 7
+    memory_limit: "-2G"
+    verify_weights: true
+  required_flags:
+    - gpus
+    - host
+    - port
+    - served_model_name
+    - max_concurrency
+    - mtp_draft_tokens
+    - memory_limit
+    - verify_weights
+  engine_defaults:
+    context_length: 1048576
+    kv_page_tokens: 64
+    cache_budget_gib: 28.13
+    device_kv_tokens: 3070208
+    device_kv_pages: 47972
+    shared_snapshot_slots: 352
+    max_concurrency: 64
+    prefill_chunk_size: 8192
+    vision_image_concurrency: 4
+    mtp_draft_tokens: 7
+    mtp_token_capacity: 256
+    metrics_family: flare
+    sampling:
+      temperature: 1.0
+      top_p: 1.0
+      top_k: -1
+      min_p: 0.005
+      repetition_penalty: 1.0
+      presence_penalty: 0.0
+      frequency_penalty: 0.0
+files:
+  dockerfile: Dockerfile
+  build: scripts/build.sh
+  build_lock: build-lock.json
+  preflight: scripts/preflight.py
+  start: scripts/start.sh
+  stop: scripts/stop.sh
+  rollback: scripts/rollback.sh
+  checkpoint_manifest: evidence/core-manifest.json
+  verify_checkpoint: scripts/verify_checkpoint.py
+  download_checkpoint: scripts/download_checkpoint.py
+  smoke: scripts/smoke.py
+  needle: scripts/needle.py
+  benchmark: scripts/benchmark.py
+  monitor: scripts/boot_monitor.py
+validation:
+  kv_tokens:
+    target: 2500000
+    rollback_below: 1500000
+  required_tests:
+    - smoke
+    - needle
+    - benchmark
+evidence:
+  - path: evidence/patched-core.json
+    sha256: ab3750ca6200784353a02e4727e1ad08c0a08891ab2cb8ea553300762b62aad0
+    description: Locally rebuilt development-signed patched core identity, upstream recipe commit, runtime pin, verification counts, and clean-host measured cache capacity.
+  - path: evidence/smoke.json
+    sha256: 8607ece2a71aa48f588a247d0eb531f8c9c128c37aa829573927512b6068da05
+    description: Sanitized ten-check smoke result on the patched core including prefix-cache hit details.
+  - path: evidence/needle.json
+    sha256: 3f831151e0d275278133382fe520ac18bb7eb8b7843048b0de6254ed86e5ecf6
+    description: Sanitized three-depth 950K needle result on the patched core with exact retrieval at depths 0.1, 0.5, and 0.9.
+  - path: evidence/quality.json
+    sha256: 3121c64d164940b5387c10dccdf9a2e23f95d31b8f607c1bb03dbe6dfc3978ca
+    description: Sanitized deterministic quality gate result, seven of seven on the patched core.
+  - path: evidence/repro-concurrency4.json
+    sha256: 2344f3ad9e08a75df11f5a28bb81fda7f337bed9de0a2039a33eb5821cc3ebfa
+    description: Sanitized post-reboot full-cache reproduction result covering a 25K snapshot prompt, a 305K sequential prompt, and four concurrent 300K prompts with exact codes.
+  - path: evidence/benchmark.json
+    sha256: 0c0cdd2f2f4e3c4c247122286739dcd49780624a0b2366cc5890e793db9aa8b8
+    description: Sanitized benchmark evidence on the patched core, cold and warm prefix cache at concurrency 1, 4, and 8 with three repetitions, one warmup, and GPU telemetry.

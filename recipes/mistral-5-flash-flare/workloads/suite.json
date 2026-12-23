@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "model": "mistral-5-flash",
+  "attention_block_size_tokens": 64,
+  "sampling": {
+    "max_tokens": [128, 400],
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "reasoning_effort": "low"
+  },
+  "families": ["code-json", "summarize-qa", "reasoning-prose"],
+  "input_lengths": [1024, 32768, 131072, 524288, 950000],
+  "concurrency": [1, 4, 8, 16, 32, 64],
+  "cache_modes": ["cold", "warm"],
+  "profiles": {
+    "screen": {
+      "repetitions": 2,
+      "warmup": 1,
+      "cells": [
+        {
+          "family": "reasoning-prose",
+          "input_length": 1024,
+          "concurrency": [1, 4, 8],
+          "cache_mode": "cold",
+          "max_tokens": 128
+        },
+        {
+          "family": "reasoning-prose",
+          "input_length": 32768,
+          "concurrency": [1, 4, 8],
+          "cache_mode": "cold",
+          "max_tokens": 128
+        },
+        {
+          "family": "reasoning-prose",
+          "input_length": 32768,
+          "concurrency": [1],
+          "cache_mode": "warm",
+          "max_tokens": 128
+        }
+      ]
+    },
+    "core": {
+      "repetitions": 2,
+      "warmup": 1,
+      "matrix": {
+        "families": ["code-json", "summarize-qa", "reasoning-prose"],
+        "input_lengths": [1024, 32768],
+        "concurrency": [1, 4, 8],
+        "cache_modes": ["cold", "warm"],
+        "max_tokens": 400
+      },
+      "cells": [
+        {
+          "family": "summarize-qa",
+          "input_length": 131072,
+          "concurrency": [1],
+          "cache_mode": "cold",
+          "max_tokens": 400
+        },
+        {
+          "family": "summarize-qa",
+          "input_length": 524288,
+          "concurrency": [1],
+          "cache_mode": "cold",
+          "max_tokens": 400
+        },
+        {
+          "family": "summarize-qa",
+          "input_length": 950000,
+          "concurrency": [1],
+          "cache_mode": "cold",
+          "max_tokens": 400
+        },
+        {
+          "family": "reasoning-prose",
+          "input_length": 32768,
+          "concurrency": [16, 32, 64],
+          "cache_mode": "cold",
+          "max_tokens": 400
+        }
+      ]
+    },
+    "full": {
+      "repetitions": 2,
+      "warmup": 1,
+      "matrix": {
+        "families": ["code-json", "summarize-qa", "reasoning-prose"],
+        "input_lengths": [1024, 32768, 131072, 524288, 950000],
+        "concurrency_by_length": {
+          "1024": [1, 4, 8, 16, 32, 64],
+          "32768": [1, 4, 8, 16],
+          "131072": [1, 4],
+          "524288": [1],
+          "950000": [1]
+        },
+        "cache_modes": ["cold", "warm"],
+        "max_tokens": 400
+      }
+    }
+  }
+}

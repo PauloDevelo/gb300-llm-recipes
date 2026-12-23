@@ -5,11 +5,12 @@ Agent-executable inference recipes for NVIDIA DGX Station GB300 systems. The rep
 The recipes are:
 
 - [`recipes/mistral-5-flash/`](recipes/mistral-5-flash/) for `mistralai/NemoChonk-Flash-422B-A24B-Preview` with 36 GiB expert CPU offload.
+- [`recipes/mistral-5-flash-flare/`](recipes/mistral-5-flash-flare/) for the unmodified NemoChonk Flash weights using NVIDIA Flare at commit `22853e754044` (post-v0.7.8) on one GB300, with the validated path serving a locally rebuilt development-signed patched core after the published signed core failed long-context validation.
 - [`recipes/mistral-5-flash-ttgai/`](recipes/mistral-5-flash-ttgai/) for the third-party pruned `TTGAI/NemoChonk-Flash-422B-A24B-MXFP4-MXFP8-1xB300` derivative, running fully on one B300 with no CPU offload and prompt-token cache details enabled.
 
 ## Warning
 
-Both Mistral recipes are **experimental** on one B300. The base model card lists 2xB300 as required hardware. The single-B300 results are measurements from one host, not official support or guaranteed performance. The TTGAI checkpoint is a publisher-modified derivative with author-reported quality claims.
+All three Mistral recipes are **experimental** on one B300. The base model card lists 2xB300 as required hardware. The single-B300 results are measurements from one host, not official support or guaranteed performance. The Flare recipe serves the unmodified base weights through either the published signed core, which fails long-context validation, or a locally rebuilt development-signed community-patched core that is not an official signed release. The TTGAI checkpoint is a publisher-modified derivative with author-reported quality claims.
 
 ## Validate a recipe
 
