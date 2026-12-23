@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "flare-core-identity",
+  "base_model": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "base_model_revision": "418b84aa0a1f4c912fe220f544f515a44b259389",
+  "core_id": "d525620a0e1431da32127a5234654ffce2279a620d763d7a57545e59f0d9d3d9",
+  "core_rel": "models/mistralai/NemoChonk-Flash-422B-A24B-Preview/gb300-tp1-202612230626/model.safetensors",
+  "publisher_name": "Local development signer",
+  "publisher_namespace": "local-development",
+  "publisher_fingerprint": "41623fae1559b1fbfc05fa9f28f6894f23a83dcf90cb91e292ef5e647a0badad",
+  "development_signed": true,
+  "official_release": false,
+  "file_count": 62,
+  "package_bytes": 236425350932,
+  "upstream_recipe": {
+    "repository": "local-inference-lab/hyperflare-blackwell-recipes",
+    "commit": "278bf9468d834b2e1e40c4534d56559966231bf1",
+    "patch": "PR #540 runtime-only diff from public review comment; full upstream patch bundle unmerged"
+  },
+  "runtime": {
+    "repository": "NVIDIA/hyperflare-inference",
+    "commit": "22853e7540442a10958619f8ce3394e18d464ea2",
+    "image_digest": "sha256:be9b4aad8220927574624da5e8a564ac4105cffcae31b349e914999fa4393a0f"
+  },
+  "verification": {
+    "signatures_verified": true,
+    "signatures": 3,
+    "stored_data_gib": 220.2,
+    "weights_gib": 220.2,
+    "kernels": 1179,
+    "graphs": 80
+  },
+  "measured_launch": {
+    "memory_limit": "-2G",
+    "max_concurrency": 64,
+    "mtp_draft_tokens": 7,
+    "clean_host_cache_budget_gib": 28.13,
+    "device_kv_pages": 47972,
+    "device_kv_tokens": 3070208,
+    "shared_snapshot_slots": 352,
+    "startup_seconds": 58.3
+  }
+}
