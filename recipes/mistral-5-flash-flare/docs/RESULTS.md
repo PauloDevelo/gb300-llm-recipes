@@ -101,15 +101,52 @@ shared snapshot slots, and 58.3 s startup.
   port 30006, and reports `flare_*` metrics only. The previous lane remains
   preserved as a stopped rollback container.
 
+### Throughput benchmark on the patched core (2026-12-23)
+
+`scripts/benchmark.py --cache-mode both --telemetry` ran on the live patched
+Flare lane with the default TCP explanation prompt (about 70 prompt tokens
+after the nonce prefix), `max_tokens=400`, temperature 0.7, top_p 1.0, and low
+reasoning effort. Each cell used one warmup and three repetitions. Telemetry
+collected 51 GPU samples with no errors or warnings. See
+`evidence/benchmark.json`.
+
+| Cache mode | C1 median tok/s | C4 median tok/s | C8 median tok/s |
+|---|---:|---:|---:|
+| Cold | 284.56 | 708.40 | 1045.25 |
+| Warm | 294.75 | 744.50 | 1151.50 |
+
+| Cache mode | C1 TTFT | C4 TTFT | C8 TTFT |
+|---|---:|---:|---:|
+| Cold | 1.243 s | 1.206 s | 1.872 s |
+| Warm | 0.955 s | 1.437 s | 1.943 s |
+
+Measurement notes:
+
+- Flare delivers MTP token batches in bursts, with several stream chunks
+  arriving microseconds apart. The script's token-gap `median_itl_s` and
+  `median_decode_tok_per_s` fields therefore show burst artifacts (single-digit
+  microseconds and unrealistic values). Use the aggregate wall-clock
+  `median_aggregate_completion_tok_per_s`, TTFT, and total duration instead.
+- Some requests exhausted the 400-token cap during reasoning and returned no
+  final content: `0 / 2 / 7` requests at cold C1/C4/C8 and `0 / 3 / 4` at warm
+  C1/C4/C8. Completion-token accounting still counted 400 tokens per request.
+- The earlier `mistral-5-flash` recipe historical numbers for the previous
+  engine were exploratory single-trial runs on a 46-token prompt: C1
+  50.8-82.3 tok/s, C4 176.3-189.8 aggregate tok/s, and C8 250.0-259.3
+  aggregate tok/s. The new run adds a nonce prompt prefix, warmup, repeated
+  medians, and telemetry, so the two sets are directional context only. A
+  same-harness head-to-head run on the previous engine has not been done.
+
 ## Current limitations
 
 - The upstream PR #540 patch bundle is unmerged and the producer-side
   index-initialization root cause remains open.
 - The validated core is development-signed, not an official published signed
   release. It must be rebuilt locally and is not distributed on Hugging Face.
-- The benchmark suite and performance matrix have not been rerun on the
-  patched core yet. Do not cite throughput claims beyond the recorded
-  validation timings.
+- The short `benchmark.py` cold/warm concurrency benchmark has been run on the
+  patched core. The long-context `benchmark_suite.py --profile core` run and a
+  same-harness head-to-head benchmark on the previous engine remain
+  outstanding.
 - Evidence files `smoke.json`, `needle.json`, and `quality.json` were captured
   on the reduced-cache boot before reboot. `repro-concurrency4.json` was
   captured after reboot at full cache capacity.

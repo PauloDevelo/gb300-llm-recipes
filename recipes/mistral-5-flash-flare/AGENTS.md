@@ -80,9 +80,9 @@ pages, and 299 slots.
    image ID and mount the core cache read-only at `/cores`.
 8. Start the lane only through `scripts/start.sh`, run smoke, multi-depth
    needle, quality gate, and benchmark checks, and publish sanitized evidence
-   only after passes. The patched core passed smoke, needle, quality, and
-   reproduction checks. The benchmark suite has not been rerun on the patched
-   core yet.
+   only after passes. The patched core passed smoke, needle, quality,
+   reproduction, and the cold/warm concurrency benchmark checks. The
+   long-context benchmark suite has not been repeated on the patched core yet.
 
 ## Core layout and mounts
 
@@ -104,8 +104,9 @@ pages, and 299 slots.
 
 - Required checks: smoke, multi-depth needle, deterministic quality gate, and
   the benchmark report. The patched core evidence currently covers smoke,
-  needle, quality gate, and the long-context reproduction checks. Record
-  actual measurements rather than copying the publisher README.
+  needle, quality gate, long-context reproduction, and the cold/warm
+  concurrency benchmark. The long-context benchmark suite remains outstanding.
+  Record actual measurements rather than copying the publisher README.
 - Cache-token reporting uses `usage.prompt_tokens_details.cached_tokens` and
   `created_cache_tokens`. Prefix-cache behavior is page-based. Prompt lengths
   below one page may report zero cached tokens.

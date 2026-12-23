@@ -140,3 +140,6 @@ evidence:
   - path: evidence/repro-concurrency4.json
     sha256: 2344f3ad9e08a75df11f5a28bb81fda7f337bed9de0a2039a33eb5821cc3ebfa
     description: Sanitized post-reboot full-cache reproduction result covering a 25K snapshot prompt, a 305K sequential prompt, and four concurrent 300K prompts with exact codes.
+  - path: evidence/benchmark.json
+    sha256: 0c0cdd2f2f4e3c4c247122286739dcd49780624a0b2366cc5890e793db9aa8b8
+    description: Sanitized benchmark evidence on the patched core, cold and warm prefix cache at concurrency 1, 4, and 8 with three repetitions, one warmup, and GPU telemetry.

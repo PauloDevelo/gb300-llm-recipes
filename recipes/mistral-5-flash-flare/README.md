@@ -163,11 +163,13 @@ export FLARE_PUBLISHER_FP='41623fae1559b1fbfc05fa9f28f6894f23a83dcf90cb91e292ef5
    python recipes/mistral-5-flash-flare/scripts/benchmark_suite.py --profile core --telemetry --out evidence/bench-suite.json
    ```
 
-   The benchmark suite uses the 64-token Flare page size in
+   The benchmark harness uses the 64-token Flare page size in
    `workloads/suite.json`. The patched core passed smoke, needle, quality, and
-   reproduction checks. The benchmark suite has not been rerun on the patched
-   core yet. Tool calling, reasoning, and vision are exercised directly through
-   the OpenAI-compatible endpoint.
+   reproduction checks. The cold/warm `benchmark.py` run is recorded in
+   `evidence/benchmark.json` and `docs/RESULTS.md`; the long-context
+   `benchmark_suite.py --profile core` run has not been repeated yet. Tool
+   calling, reasoning, and vision are exercised directly through the
+   OpenAI-compatible endpoint.
 
 7. Stop or roll back without automatic relaunch:
 
